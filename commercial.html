@@ -1,89 +1,898 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Commercial - Olena Diakonova</title>
+    <title>Commercial — Olena Diakonova</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="globals.css" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" href="img/portada.png" type="image/png">
+    <link rel="icon" href="img/portada.png" type="image/png" />
   </head>
-  <body>
-    <main class="NAV">
-      
-      <div class="main-card">
-        
-        <header class="header-content">
-          <a href="index.html" class="logo-group">
-            <h1>OLENA DIAKONOVA</h1>
-            <p>FASHION STYLIST GERMANY</p>
-          </a>
-          <nav class="social-links">
-            <a href="https://www.instagram.com/helendyakonova/" target="_blank">
-              <img src="img/icons8-instagram-logo-384.png" alt="Instagram" />
-            </a>
-            <a href="mailto:olenadiakonova1999@gmail.com" target="_blank">
-              <img src="img/icons8-mail-96.png" alt="Email" />
-            </a>
-          </nav>
-        </header>
+  <body class="commercial-page">
+    <header class="site-header">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-name">OLENA DIAKONOVA</span>
+        <span class="brand-role">Fashion Stylist &middot; Germany</span>
+      </a>
 
-        <section class="scrollable-content">
-            
-            <article class="project-block">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Index</a>
+        <a href="commercial.html" class="nav-link" aria-current="page">Commercial</a>
+        <a href="editorial.html" class="nav-link">Editorial Shooting</a>
+      </nav>
 
-              <div class="single-stack-container">
+      <div class="header-actions">
+        <a
+          href="https://www.instagram.com/helendyakonova/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="icon-btn"
+          aria-label="Instagram"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </a>
+        <a
+          href="mailto:olenadiakonova1999@gmail.com"
+          class="icon-btn"
+          aria-label="Email Olena Diakonova"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="2"></rect>
+            <path d="M3 6l9 7 9-7"></path>
+          </svg>
+        </a>
+      </div>
+    </header>
 
-                <img src="img/prueba.PNG" alt="Fashion Commercial" class="single-stack-img">
+    <div class="commercial-subbar">
+      <div
+        class="commercial-tabs"
+        role="tablist"
+        focusgroup="tablist nomemory"
+        aria-label="Commercial clients"
+      >
+        <button
+          type="button"
+          class="commercial-tab"
+          role="tab"
+          id="tab-pc"
+          aria-selected="true"
+          tabindex="0"
+          focusgroupstart
+          data-brand="pc"
+        >
+          <span class="tab-label">P&amp;C</span>
+          <span class="tab-count">08</span>
+        </button>
+        <button
+          type="button"
+          class="commercial-tab"
+          role="tab"
+          id="tab-zalando"
+          aria-selected="false"
+          tabindex="-1"
+          data-brand="zalando"
+        >
+          <span class="tab-label">ZALANDO</span>
+          <span class="tab-count">13</span>
+        </button>
+        <button
+          type="button"
+          class="commercial-tab"
+          role="tab"
+          id="tab-stylebop"
+          aria-selected="false"
+          tabindex="-1"
+          data-brand="stylebop"
+        >
+          <span class="tab-label">STYLEBOP</span>
+          <span class="tab-count">10</span>
+        </button>
+      </div>
 
-                <img src="img/prueba 2.PNG" alt="Fashion Commercial" class="single-stack-img">
+      <div class="subbar-status" aria-hidden="true">
+        <span class="story-hud-mode" id="story-mode">Idea 01 &middot; Ambient</span>
+        <span class="story-hud-counter" id="story-counter">01 / 08</span>
+      </div>
 
-                <img src="img/prueba 3.PNG" alt="Fashion Commercial" class="single-stack-img">
+      <div class="scroll-progress-track" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scroll-progress"></div>
+      </div>
+    </div>
 
-                <img src="img/prueba 4.PNG" alt="Fashion Commercial" class="single-stack-img">
+    <main class="commercial-panels">
+      <!-- ===================================================================== -->
+      <!-- IDEA 1 (P&C): DARK IMMERSIVE AMBIENT + WATERMARK NUMBER + CLIP CURTAIN -->
+      <!-- ===================================================================== -->
+      <div
+        class="commercial-panel"
+        role="tabpanel"
+        id="panel-pc"
+        aria-labelledby="tab-pc"
+        tabindex="0"
+        data-brand="pc"
+        data-mode-label="Idea 01 · Ambient Curtain"
+      >
+        <div class="ambient-deck">
+          <article class="ambient-step">
+            <div class="ambient-stage">
+              <div class="ambient-backdrop" aria-hidden="true">
+                <img src="website/P&C/000000129778500360_33284.webp" alt="" />
+              </div>
+              <span class="ambient-watermark-num" aria-hidden="true">01</span>
+              <span class="ambient-watermark-brand" aria-hidden="true">PEEK &amp; CLOPPENBURG</span>
+              <figure class="ambient-frame">
+                <img
+                  src="website/P&C/000000129778500360_33284.webp"
+                  alt="P&amp;C styling - black cutout top and leopard skirt"
+                  width="1500"
+                  height="2000"
+                  fetchpriority="high"
+                />
+                <figcaption class="ambient-caption">
+                  <span>Peek &amp; Cloppenburg</span>
+                  <span>Look 01 / 08</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
 
-                <img src="img/imagen 6.PNG" alt="Fashion Commercial" class="single-stack-img">
+          <article class="ambient-step">
+            <div class="ambient-stage">
+              <div class="ambient-backdrop" aria-hidden="true">
+                <img src="website/P&C/000000101497610020_30776%202.webp" alt="" loading="lazy" />
+              </div>
+              <span class="ambient-watermark-num" aria-hidden="true">02</span>
+              <span class="ambient-watermark-brand" aria-hidden="true">PEEK &amp; CLOPPENBURG</span>
+              <figure class="ambient-frame">
+                <img
+                  src="website/P&C/000000101497610020_30776%202.webp"
+                  alt="P&amp;C styling - grey knit cardigan and leather mini skirt full look"
+                  width="1500"
+                  height="2000"
+                />
+                <figcaption class="ambient-caption">
+                  <span>Peek &amp; Cloppenburg</span>
+                  <span>Look 02 / 08</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
 
-                <img src="img/imagen 7.PNG" alt="Fashion Commercial" class="single-stack-img">
+          <article class="ambient-step">
+            <div class="ambient-stage">
+              <div class="ambient-backdrop" aria-hidden="true">
+                <img src="website/P&C/000000101497610020_30783%202.webp" alt="" loading="lazy" />
+              </div>
+              <span class="ambient-watermark-num" aria-hidden="true">03</span>
+              <span class="ambient-watermark-brand" aria-hidden="true">PEEK &amp; CLOPPENBURG</span>
+              <figure class="ambient-frame">
+                <img
+                  src="website/P&C/000000101497610020_30783%202.webp"
+                  alt="P&amp;C styling - grey knit cardigan and leather mini skirt detail"
+                  width="1500"
+                  height="2000"
+                  loading="lazy"
+                />
+                <figcaption class="ambient-caption">
+                  <span>Peek &amp; Cloppenburg</span>
+                  <span>Look 03 / 08</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
 
-                <div style="text-align: center; margin-bottom: -100px; margin-top: -50px;">
-                    <img src="img/Marni.PNG" alt="MARNI Logo" style="max-width: 300px; height: auto;">
-                </div>
+          <article class="ambient-step">
+            <div class="ambient-stage">
+              <div class="ambient-backdrop" aria-hidden="true">
+                <img src="website/P&C/00000019869341002011715%202.webp" alt="" loading="lazy" />
+              </div>
+              <span class="ambient-watermark-num" aria-hidden="true">04</span>
+              <span class="ambient-watermark-brand" aria-hidden="true">PEEK &amp; CLOPPENBURG</span>
+              <figure class="ambient-frame">
+                <img
+                  src="website/P&C/00000019869341002011715%202.webp"
+                  alt="P&amp;C styling - striped knit sweater close-up"
+                  width="1500"
+                  height="2000"
+                  loading="lazy"
+                />
+                <figcaption class="ambient-caption">
+                  <span>Peek &amp; Cloppenburg</span>
+                  <span>Look 04 / 08</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
 
-                <img src="img/imagen 8.PNG" alt="Fashion Commercial" class="single-stack-img">
+          <article class="ambient-step">
+            <div class="ambient-stage">
+              <div class="ambient-backdrop" aria-hidden="true">
+                <img src="website/P&C/00000019869341002011729%202.webp" alt="" loading="lazy" />
+              </div>
+              <span class="ambient-watermark-num" aria-hidden="true">05</span>
+              <span class="ambient-watermark-brand" aria-hidden="true">PEEK &amp; CLOPPENBURG</span>
+              <figure class="ambient-frame">
+                <img
+                  src="website/P&C/00000019869341002011729%202.webp"
+                  alt="P&amp;C styling - striped knit sweater and cargo skirt full look"
+                  width="1500"
+                  height="2000"
+                  loading="lazy"
+                />
+                <figcaption class="ambient-caption">
+                  <span>Peek &amp; Cloppenburg</span>
+                  <span>Look 05 / 08</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
 
-                <img src="img/imagen 9.PNG" alt="Fashion Commercial" class="single-stack-img">
+          <article class="ambient-step">
+            <div class="ambient-stage">
+              <div class="ambient-backdrop" aria-hidden="true">
+                <img src="website/P&C/000000199139110020_40179.webp" alt="" loading="lazy" />
+              </div>
+              <span class="ambient-watermark-num" aria-hidden="true">06</span>
+              <span class="ambient-watermark-brand" aria-hidden="true">PEEK &amp; CLOPPENBURG</span>
+              <figure class="ambient-frame">
+                <img
+                  src="website/P&C/000000199139110020_40179.webp"
+                  alt="P&amp;C styling - Adidas beige jersey look with shorts"
+                  width="1500"
+                  height="2000"
+                  loading="lazy"
+                />
+                <figcaption class="ambient-caption">
+                  <span>Peek &amp; Cloppenburg</span>
+                  <span>Look 06 / 08</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
 
-                <div class="vetements-card">
-                  <h2 class="vetements-title">VETEMENTS</h2>
-        
-                  <img src="img/IMG_4607.JPG" alt="Vetements Shoot">
-                </div>
+          <article class="ambient-step">
+            <div class="ambient-stage">
+              <div class="ambient-backdrop" aria-hidden="true">
+                <img src="website/P&C/000000129778400360_32685%202.webp" alt="" loading="lazy" />
+              </div>
+              <span class="ambient-watermark-num" aria-hidden="true">07</span>
+              <span class="ambient-watermark-brand" aria-hidden="true">PEEK &amp; CLOPPENBURG</span>
+              <figure class="ambient-frame">
+                <img
+                  src="website/P&C/000000129778400360_32685%202.webp"
+                  alt="P&amp;C styling - olive cardigan, white skirt and beige bag"
+                  width="1500"
+                  height="2000"
+                  loading="lazy"
+                />
+                <figcaption class="ambient-caption">
+                  <span>Peek &amp; Cloppenburg</span>
+                  <span>Look 07 / 08</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
 
-                <div class="zalando-group">
-                
-                  <img src="img/imagen 5.PNG" alt="logo-group" class="brand-logo">
+          <article class="ambient-step">
+            <div class="ambient-stage">
+              <div class="ambient-backdrop" aria-hidden="true">
+                <img src="website/P&C/000000191463910020_32262%202.webp" alt="" loading="lazy" />
+              </div>
+              <span class="ambient-watermark-num" aria-hidden="true">08</span>
+              <span class="ambient-watermark-brand" aria-hidden="true">PEEK &amp; CLOPPENBURG</span>
+              <figure class="ambient-frame">
+                <img
+                  src="website/P&C/000000191463910020_32262%202.webp"
+                  alt="P&amp;C styling - blue tee and white trousers seated"
+                  width="1500"
+                  height="2000"
+                  loading="lazy"
+                />
+                <figcaption class="ambient-caption">
+                  <span>Peek &amp; Cloppenburg</span>
+                  <span>Look 08 / 08</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </div>
 
-                  <img src="img/imagen 10.PNG" alt="Fashion Commercial" class="single-stack-img" style="margin-top: -100px;">
+      <!-- ===================================================================== -->
+      <!-- COMBINED IDEA 1 + 3 (ZALANDO): AMBIENT BACKDROP + STEPPED CINEMA      -->
+      <!-- ===================================================================== -->
+      <div
+        class="commercial-panel"
+        role="tabpanel"
+        id="panel-zalando"
+        aria-labelledby="tab-zalando"
+        hidden="until-found"
+        data-brand="zalando"
+        data-mode-label="Idea 1+3 · Ambient Stepped"
+      >
+        <section
+          class="cinema-viewer cinema-viewer--ambient"
+          aria-label="Zalando ambient stepped lookbook"
+          tabindex="0"
+          data-cinema-brand="zalando"
+        >
+          <div class="ambient-backdrop" aria-hidden="true">
+            <img
+              class="cinema-ambient-img"
+              src="website/Zalando/BB121C0XF-Q11_nonmodel_1%202.webp"
+              alt=""
+            />
+          </div>
+          <span class="ambient-watermark-num cinema-watermark-num" aria-hidden="true">01</span>
+          <span class="ambient-watermark-brand" aria-hidden="true">ZALANDO</span>
 
-                  <img src="img/imagen 11.PNG" alt="Fashion Commercial" class="single-stack-img">
+          <div class="cinema-meta-top">
+            <span class="cinema-brand">ZALANDO &middot; STUDIO CAMPAIGN</span>
+            <span class="cinema-instruction">Scroll wheel, arrows or keys</span>
+          </div>
 
-                  <img src="img/imagen 12.PNG" alt="Fashion Commercial" class="single-stack-img">
+          <div class="cinema-stage">
+            <button type="button" class="cinema-arrow cinema-arrow--prev" aria-label="Previous look">
+              &#8592;
+            </button>
 
-                  <img src="img/imagen 13.PNG" alt="Fashion Commercial" class="single-stack-img">
-              
-                </div>
-              </div> 
-            </article>
+            <div class="cinema-slides">
+              <figure
+                class="cinema-slide is-active"
+                data-title="Look 01 &mdash; Ribbed Dress"
+                data-backdrop="website/Zalando/BB121C0XF-Q11_nonmodel_1%202.webp"
+              >
+                <img src="website/Zalando/BB121C0XF-Q11_nonmodel_1%202.webp" alt="Zalando styling - black and sand ribbed button dress" width="1385" height="2000" />
+              </figure>
+              <figure
+                class="cinema-slide"
+                data-title="Look 02 &mdash; Full Silhouette"
+                data-backdrop="website/Zalando/BB121C0XF-Q11_premium_5%202.webp"
+              >
+                <img src="website/Zalando/BB121C0XF-Q11_premium_5%202.webp" alt="Zalando styling - black and sand ribbed dress full look" width="1385" height="2000" />
+              </figure>
+              <figure
+                class="cinema-slide"
+                data-title="Look 03 &mdash; Collar Detail"
+                data-backdrop="website/Zalando/BB121C0XF-Q11_detailed_8%202.webp"
+              >
+                <img src="website/Zalando/BB121C0XF-Q11_detailed_8%202.webp" alt="Zalando styling - black and sand ribbed dress collar detail" width="1385" height="2000" />
+              </figure>
+              <figure
+                class="cinema-slide"
+                data-title="Look 04 &mdash; Seated Frame"
+                data-backdrop="website/Zalando/BB121C0XF-Q11_premium_3%202.webp"
+              >
+                <img src="website/Zalando/BB121C0XF-Q11_premium_3%202.webp" alt="Zalando styling - black and sand ribbed dress seated" width="1385" height="2000" />
+              </figure>
+              <figure
+                class="cinema-slide"
+                data-title="Look 05 &mdash; Monochrome Knit"
+                data-backdrop="website/Zalando/BB121I0F0-Q11_style_2%202.webp"
+              >
+                <img src="website/Zalando/BB121I0F0-Q11_style_2%202.webp" alt="Zalando styling - monochrome knit and leather skirt seated" width="1385" height="2000" />
+              </figure>
+              <figure
+                class="cinema-slide"
+                data-title="Motion 06 &mdash; Studio Loop"
+                data-backdrop="website/Zalando/BB121I0F0-Q11_style_2%202.webp"
+              >
+                <video
+                  class="commercial-video"
+                  controls
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  width="762"
+                  height="1100"
+                  poster="website/Zalando/BB121I0F0-Q11_style_2%202.webp"
+                >
+                  <source src="website/Zalando/BB121I0F0-Q11_high%202.mp4" type="video/mp4" />
+                </video>
+              </figure>
+              <figure
+                class="cinema-slide"
+                data-title="Look 07 &mdash; Striped Cardigan"
+                data-backdrop="website/Zalando/GA321I0CT-A11_premium_6%202.webp"
+              >
+                <img src="website/Zalando/GA321I0CT-A11_premium_6%202.webp" alt="Zalando styling - cream striped cardigan and light denim" width="1385" height="2000" />
+              </figure>
+              <figure
+                class="cinema-slide"
+                data-title="Motion 08 &mdash; Studio Loop"
+                data-backdrop="website/Zalando/GA321I0CT-A11_premium_6%202.webp"
+              >
+                <video
+                  class="commercial-video"
+                  controls
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  width="762"
+                  height="1100"
+                  poster="website/Zalando/GA321I0CT-A11_premium_6%202.webp"
+                >
+                  <source src="website/Zalando/GA321I0CT-A11_high%202.mp4" type="video/mp4" />
+                </video>
+              </figure>
+              <figure
+                class="cinema-slide"
+                data-title="Look 09 &mdash; Leather Biker"
+                data-backdrop="website/Zalando/C1821G07B-Q11_13955%202.webp"
+              >
+                <img src="website/Zalando/C1821G07B-Q11_13955%202.webp" alt="Zalando styling - black leather biker jacket" width="1385" height="2000" />
+              </figure>
+              <figure
+                class="cinema-slide"
+                data-title="Look 10 &mdash; Padded Jacket"
+                data-backdrop="website/Zalando/C1422O0IH-B11-28031%202.webp"
+              >
+                <img src="website/Zalando/C1422O0IH-B11-28031%202.webp" alt="Zalando styling - green padded jacket and yellow tee" width="1385" height="2000" />
+              </figure>
+              <figure
+                class="cinema-slide"
+                data-title="Look 11 &mdash; Tailored Coat"
+                data-backdrop="website/Zalando/GA322Q0C2-N11_16685%202.webp"
+              >
+                <img src="website/Zalando/GA322Q0C2-N11_16685%202.webp" alt="Zalando styling - beige tailored coat full look" width="1385" height="2000" />
+              </figure>
+              <figure
+                class="cinema-slide"
+                data-title="Look 12 &mdash; Ribbed Sweater"
+                data-backdrop="website/Zalando/GA322Q0C2-N11_16694%202.webp"
+              >
+                <img src="website/Zalando/GA322Q0C2-N11_16694%202.webp" alt="Zalando styling - beige ribbed sweater portrait" width="1385" height="2000" />
+              </figure>
+              <figure
+                class="cinema-slide"
+                data-title="Look 13 &mdash; Knit Vest"
+                data-backdrop="website/Zalando/HU722E0FH-C1124033%202.webp"
+              >
+                <img src="website/Zalando/HU722E0FH-C1124033%202.webp" alt="Zalando styling - camel knit vest and grey tailored trousers" width="1385" height="2000" />
+              </figure>
+            </div>
+
+            <button type="button" class="cinema-arrow cinema-arrow--next" aria-label="Next look">
+              &#8594;
+            </button>
+          </div>
+
+          <div class="cinema-footer">
+            <span class="cinema-caption">Look 01 &mdash; Ribbed Dress</span>
+            <nav class="cinema-steps" aria-label="Choose Zalando look"></nav>
+            <span class="cinema-counter">01 / 13</span>
+          </div>
         </section>
+      </div>
 
-        <nav class="bottom-menu">
-          <a href="commercial.html" class="menu-btn active">COMMERCIAL</a>
-          <a href="editorial.html" class="menu-btn">EDITORIAL SHOOTING</a>
-          <a href="lookbook.html" class="menu-btn">LOOKBOOK</a>
-        </nav>
+      <!-- ===================================================================== -->
+      <!-- IDEA 3 (STYLEBOP): STEPPED CINEMATIC LOOKBOOK (WHEEL / KEYS / ARROWS) -->
+      <!-- ===================================================================== -->
+      <div
+        class="commercial-panel"
+        role="tabpanel"
+        id="panel-stylebop"
+        aria-labelledby="tab-stylebop"
+        hidden="until-found"
+        data-brand="stylebop"
+        data-mode-label="Idea 03 · Stepped Cinema"
+      >
+        <section class="cinema-viewer" aria-label="StyleBop stepped lookbook" tabindex="0" data-cinema-brand="stylebop">
+          <div class="cinema-meta-top">
+            <span class="cinema-brand">STYLEBOP &middot; LUXURY RTW</span>
+            <span class="cinema-instruction">Scroll wheel, arrows or keys</span>
+          </div>
 
+          <div class="cinema-stage">
+            <button type="button" class="cinema-arrow cinema-arrow--prev" aria-label="Previous look">
+              &#8592;
+            </button>
+
+            <div class="cinema-slides">
+              <figure class="cinema-slide is-active" data-title="Look 01 &mdash; Leather &amp; Zebra">
+                <img src="website/Stylebop/000000101030600010_24848%202.webp" alt="StyleBop styling - off-shoulder leather jacket and animal print skirt" width="1500" height="2000" />
+              </figure>
+              <figure class="cinema-slide" data-title="Look 02 &mdash; Tailored Blazer">
+                <img src="website/Stylebop/000000107448300400_25075%202.webp" alt="StyleBop styling - black blazer and denim shorts full look" width="1500" height="2000" />
+              </figure>
+              <figure class="cinema-slide" data-title="Look 03 &mdash; Denim Detail">
+                <img src="website/Stylebop/000000107448300400_25073%202.webp" alt="StyleBop styling - black blazer and denim shorts detail" width="1500" height="2000" />
+              </figure>
+              <figure class="cinema-slide" data-title="Look 04 &mdash; Tall Boots">
+                <img src="website/Stylebop/000000120629210020_25201%202.webp" alt="StyleBop styling - graphic tee, cycling shorts and tall boots" width="1500" height="2000" />
+              </figure>
+              <figure class="cinema-slide" data-title="Look 05 &mdash; Cream Knit &amp; Bucket">
+                <img src="website/Stylebop/000000123305500500_95916%202.webp" alt="StyleBop styling - cream knit cardigan, black shorts and bucket hat" width="1500" height="2000" />
+              </figure>
+              <figure class="cinema-slide" data-title="Look 06 &mdash; Marni Knitwear">
+                <img src="website/Stylebop/000000123306300500_96268%202.webp" alt="StyleBop styling - Marni patterned cardigan full look" width="1500" height="2000" />
+              </figure>
+              <figure class="cinema-slide" data-title="Look 07 &mdash; Marni Back Detail">
+                <img src="website/Stylebop/000000123306300500_96280%202.webp" alt="StyleBop styling - Marni patterned cardigan back detail" width="1500" height="2000" />
+              </figure>
+              <figure class="cinema-slide" data-title="Look 08 &mdash; Marni Accessories">
+                <img src="website/Stylebop/000000123328200010_96408%202.webp" alt="StyleBop styling - Marni wallet and cream knit detail" width="1500" height="2000" />
+              </figure>
+              <figure class="cinema-slide" data-title="Look 09 &mdash; Ribbed Pastel">
+                <img src="website/Stylebop/000000123328700010_96236%202.webp" alt="StyleBop styling - pink ribbed sweater and blue scarf" width="1500" height="2000" />
+              </figure>
+              <figure class="cinema-slide" data-title="Look 10 &mdash; Seated Study">
+                <img src="website/Stylebop/000000123328700010_96248%202.webp" alt="StyleBop styling - pink ribbed sweater seated" width="1500" height="2000" />
+              </figure>
+            </div>
+
+            <button type="button" class="cinema-arrow cinema-arrow--next" aria-label="Next look">
+              &#8594;
+            </button>
+          </div>
+
+          <div class="cinema-footer">
+            <span class="cinema-caption">Look 01 &mdash; Leather &amp; Zebra</span>
+            <nav class="cinema-steps" aria-label="Choose StyleBop look"></nav>
+            <span class="cinema-counter">01 / 10</span>
+          </div>
+        </section>
       </div>
     </main>
+
+    <footer class="site-footer">
+      <p>Olena Diakonova &mdash; Commercial Prototypes</p>
+      <div class="footer-links">
+        <a href="editorial.html">Editorial Shooting &rarr;</a>
+        <a href="mailto:olenadiakonova1999@gmail.com">olenadiakonova1999@gmail.com</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const tablist = document.querySelector('.commercial-tabs');
+        const tabs = Array.from(document.querySelectorAll('.commercial-tab'));
+        const panels = Array.from(document.querySelectorAll('.commercial-panel'));
+        const counterEl = document.getElementById('story-counter');
+        const modeEl = document.getElementById('story-mode');
+        const progressEl = document.getElementById('scroll-progress');
+        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const supportsScrollStory = CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
+
+        function formatNum(n) {
+          return String(n).padStart(2, '0');
+        }
+
+        function getActivePanel() {
+          return panels.find(function (p) {
+            return !p.hasAttribute('hidden');
+          });
+        }
+
+        // -------- Idea 1 (P&C) Scroll Sync --------
+        function syncScrollIdeas() {
+          const activePanel = getActivePanel();
+          if (!activePanel) return;
+
+          if (modeEl && activePanel.dataset.modeLabel) {
+            modeEl.textContent = activePanel.dataset.modeLabel;
+          }
+
+          const cinemaCtrl = cinemaViewers.get(activePanel.dataset.brand);
+          if (cinemaCtrl) {
+            cinemaCtrl.syncHud();
+            return;
+          }
+
+          const steps = Array.from(activePanel.querySelectorAll('.ambient-step'));
+          if (!steps.length) return;
+
+          const focusLine = window.innerHeight * 0.45;
+          const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
+          let activeIdx = 0;
+
+          if (atBottom) {
+            activeIdx = steps.length - 1;
+          } else {
+            for (let i = 0; i < steps.length; i++) {
+              if (steps[i].getBoundingClientRect().top <= focusLine) {
+                activeIdx = i;
+              }
+            }
+          }
+
+          if (counterEl) {
+            counterEl.textContent = formatNum(activeIdx + 1) + ' / ' + formatNum(steps.length);
+          }
+          if (progressEl) {
+            const ratio = (activeIdx + 1) / steps.length;
+            progressEl.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+          }
+        }
+
+        let rafPending = false;
+        window.addEventListener(
+          'scroll',
+          function () {
+            if (rafPending) return;
+            rafPending = true;
+            requestAnimationFrame(function () {
+              rafPending = false;
+              syncScrollIdeas();
+            });
+          },
+          { passive: true }
+        );
+
+        // Fallback animation for browsers without CSS view-timeline
+        if (!supportsScrollStory && !reducedMotionQuery.matches && 'IntersectionObserver' in window) {
+          const cards = document.querySelectorAll('.ambient-stage');
+          const obs = new IntersectionObserver(
+            function (entries) {
+              for (const entry of entries) {
+                const ratio = Math.min(1, entry.intersectionRatio / 0.85);
+                entry.target.style.opacity = String(0.25 + ratio * 0.75);
+                entry.target.style.transform = 'scale(' + (0.94 + ratio * 0.06).toFixed(3) + ')';
+              }
+            },
+            { threshold: [0, 0.25, 0.5, 0.75, 1] }
+          );
+          for (const card of cards) obs.observe(card);
+        }
+
+        // -------- Stepped Cinema Viewer Factory (Idea 1+3 Zalando & Idea 3 StyleBop) --------
+        const cinemaViewers = new Map();
+
+        function initCinemaViewer(viewer) {
+          const brand = viewer.dataset.cinemaBrand;
+          const slides = Array.from(viewer.querySelectorAll('.cinema-slide'));
+          const stepsNav = viewer.querySelector('.cinema-steps');
+          const prevBtn = viewer.querySelector('.cinema-arrow--prev');
+          const nextBtn = viewer.querySelector('.cinema-arrow--next');
+          const titleEl = viewer.querySelector('.cinema-caption');
+          const localCounterEl = viewer.querySelector('.cinema-counter');
+          const ambientImg = viewer.querySelector('.cinema-ambient-img');
+          const watermarkNum = viewer.querySelector('.cinema-watermark-num');
+
+          let idx = 0;
+          let wheelCooldown = 0;
+          let touchStartX = null;
+
+          const dots = slides.map(function (_, i) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cinema-step-dot';
+            btn.setAttribute('aria-label', 'Go to look ' + (i + 1));
+            if (i === 0) btn.setAttribute('aria-current', 'true');
+            btn.addEventListener('click', function () {
+              goSlide(i, i > idx ? 1 : -1);
+            });
+            stepsNav.appendChild(btn);
+            return btn;
+          });
+
+          function syncHud() {
+            const activePanel = getActivePanel();
+            if (!activePanel || activePanel.dataset.brand !== brand) return;
+            const label = formatNum(idx + 1) + ' / ' + formatNum(slides.length);
+            if (counterEl) counterEl.textContent = label;
+            if (progressEl) {
+              progressEl.style.transform = 'scaleX(' + ((idx + 1) / slides.length).toFixed(4) + ')';
+            }
+          }
+
+          function syncVideos() {
+            const activePanel = getActivePanel();
+            const isTabActive = activePanel && activePanel.dataset.brand === brand;
+            slides.forEach(function (slide, i) {
+              const video = slide.querySelector('video');
+              if (!video) return;
+              if (isTabActive && i === idx && !reducedMotionQuery.matches) {
+                video.currentTime = 0;
+                video.play().catch(function () {});
+              } else {
+                video.pause();
+              }
+            });
+          }
+
+          function goSlide(nextIdx, dir) {
+            const total = slides.length;
+            const wrapped = ((nextIdx % total) + total) % total;
+            if (wrapped === idx) return;
+
+            const outgoing = slides[idx];
+            const incoming = slides[wrapped];
+
+            outgoing.classList.remove('is-active', 'from-next', 'from-prev');
+            incoming.classList.remove('from-next', 'from-prev');
+            if (!reducedMotionQuery.matches) {
+              incoming.classList.add(dir >= 0 ? 'from-next' : 'from-prev');
+              void incoming.offsetWidth;
+            }
+            incoming.classList.add('is-active');
+
+            idx = wrapped;
+
+            dots.forEach(function (dot, i) {
+              if (i === idx) dot.setAttribute('aria-current', 'true');
+              else dot.removeAttribute('aria-current');
+            });
+
+            if (titleEl) titleEl.innerHTML = incoming.dataset.title || '';
+            if (localCounterEl) {
+              localCounterEl.textContent = formatNum(idx + 1) + ' / ' + formatNum(total);
+            }
+            if (ambientImg && incoming.dataset.backdrop) {
+              ambientImg.src = incoming.dataset.backdrop;
+            }
+            if (watermarkNum) {
+              watermarkNum.textContent = formatNum(idx + 1);
+            }
+
+            syncVideos();
+            syncHud();
+          }
+
+          if (prevBtn) {
+            prevBtn.addEventListener('click', function () {
+              goSlide(idx - 1, -1);
+            });
+          }
+          if (nextBtn) {
+            nextBtn.addEventListener('click', function () {
+              goSlide(idx + 1, 1);
+            });
+          }
+
+          viewer.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+              e.preventDefault();
+              goSlide(idx + 1, 1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+              e.preventDefault();
+              goSlide(idx - 1, -1);
+            }
+          });
+
+          viewer.addEventListener(
+            'wheel',
+            function (e) {
+              if (Math.abs(e.deltaY) < 18) return;
+              e.preventDefault();
+              const now = Date.now();
+              if (now - wheelCooldown < 420) return;
+              wheelCooldown = now;
+              goSlide(idx + (e.deltaY > 0 ? 1 : -1), e.deltaY > 0 ? 1 : -1);
+            },
+            { passive: false }
+          );
+
+          viewer.addEventListener(
+            'touchstart',
+            function (e) {
+              if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+            },
+            { passive: true }
+          );
+
+          viewer.addEventListener(
+            'touchend',
+            function (e) {
+              if (touchStartX === null || !e.changedTouches.length) return;
+              const dx = e.changedTouches[0].clientX - touchStartX;
+              touchStartX = null;
+              if (Math.abs(dx) > 40) {
+                goSlide(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+              }
+            },
+            { passive: true }
+          );
+
+          return { syncHud: syncHud, syncVideos: syncVideos };
+        }
+
+        for (const viewer of document.querySelectorAll('.cinema-viewer[data-cinema-brand]')) {
+          cinemaViewers.set(viewer.dataset.cinemaBrand, initCinemaViewer(viewer));
+        }
+
+        // -------- Tabs Wiring --------
+        function selectTab(targetTab, options) {
+          const opts = options || {};
+          const brand = targetTab.dataset.brand;
+
+          for (const tab of tabs) {
+            const isSelected = tab === targetTab;
+            tab.setAttribute('aria-selected', String(isSelected));
+            tab.tabIndex = isSelected ? 0 : -1;
+            tab.toggleAttribute('focusgroupstart', isSelected);
+          }
+
+          for (const panel of panels) {
+            const isActive = panel.dataset.brand === brand;
+            if (isActive) {
+              panel.removeAttribute('hidden');
+              panel.tabIndex = 0;
+              for (const img of panel.querySelectorAll('img')) {
+                if (img.loading === 'lazy') img.loading = 'eager';
+              }
+            } else {
+              panel.setAttribute('hidden', 'until-found');
+              panel.removeAttribute('tabindex');
+              for (const video of panel.querySelectorAll('video')) {
+                video.pause();
+              }
+            }
+          }
+
+          targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+
+          if (opts.scrollTop) {
+            window.scrollTo({ top: 0, behavior: reducedMotionQuery.matches ? 'auto' : 'smooth' });
+          }
+
+          if (opts.updateHash && window.location.hash !== '#' + brand) {
+            history.replaceState(null, '', '#' + brand);
+          }
+
+          requestAnimationFrame(function () {
+            const ctrl = cinemaViewers.get(brand);
+            if (ctrl) ctrl.syncVideos();
+            syncScrollIdeas();
+          });
+        }
+
+        for (const tab of tabs) {
+          tab.addEventListener('click', function () {
+            selectTab(tab, { scrollTop: true, updateHash: true });
+          });
+        }
+
+        if (tablist) {
+          tablist.addEventListener('keydown', function (event) {
+            const currentIndex = tabs.indexOf(document.activeElement);
+            if (currentIndex === -1) return;
+
+            let nextIndex = null;
+            if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabs.length;
+            else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+            else if (event.key === 'Home') nextIndex = 0;
+            else if (event.key === 'End') nextIndex = tabs.length - 1;
+
+            if (nextIndex !== null) {
+              event.preventDefault();
+              tabs[nextIndex].focus();
+            }
+          });
+        }
+
+        for (const panel of panels) {
+          panel.addEventListener('beforematch', function () {
+            const matchingTab = tabs.find(function (t) {
+              return t.dataset.brand === panel.dataset.brand;
+            });
+            if (matchingTab) {
+              selectTab(matchingTab, { scrollTop: false, updateHash: true });
+            }
+          });
+        }
+
+        const initialBrand = window.location.hash.replace('#', '').toLowerCase();
+        if (initialBrand) {
+          const hashTab = tabs.find(function (t) {
+            return t.dataset.brand === initialBrand;
+          });
+          if (hashTab) {
+            selectTab(hashTab, { scrollTop: false, updateHash: false });
+          }
+        }
+
+        syncScrollIdeas();
+      })();
+    </script>
   </body>
 </html>

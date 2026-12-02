@@ -1,113 +1,250 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Editorial - Olena Diakonova</title>
+    <title>Editorial Shooting — Olena Diakonova</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="globals.css" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" href="img/portada.png" type="image/png">
+    <link rel="icon" href="img/portada.png" type="image/png" />
   </head>
-  <body>
-    <main class="NAV">
-      
-      <div class="main-card">
-        
-        <header class="header-content">
-          <a href="index.html" class="logo-group">
-            <h1>OLENA DIAKONOVA</h1>
-            <p>FASHION STYLIST GERMANY</p>
-          </a>
-          <nav class="social-links">
-            <a href="https://www.instagram.com/helendyakonova/" target="_blank">
-              <img src="img/icons8-instagram-logo-384.png" alt="Instagram" />
-            </a>
-            <a href="mailto:olenadiakonova1999@gmail.com" target="_blank">
-              <img src="img/icons8-mail-96.png" alt="Email" />
-            </a>
-          </nav>
-        </header>
+  <body class="editorial-page">
+    <header class="site-header">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-name">OLENA DIAKONOVA</span>
+        <span class="brand-role">Fashion Stylist &middot; Germany</span>
+      </a>
 
-        <section class="scrollable-content">  
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Index</a>
+        <a href="commercial.html" class="nav-link">Commercial</a>
+        <a href="editorial.html" class="nav-link" aria-current="page">Editorial Shooting</a>
+      </nav>
 
-            <article class="project-block">
-
-              <div class="editorial-dual-layout">
-
-                <div class="dual-item">
-                    <img src="img/IMG_6067.JPG" alt="Faces Magazine Editorial">
-                </div>
-
-                <div class="dual-item">
-                    <img src="img/image118.jpg" alt="Faces Magazine Editorial">
-                </div>
-
-              </div>
-
-            </article>
-
-            <hr class="divider">
-            
-            <article class="project-block">
-
-              <div class="editorial-dual-layout">
-
-                <div class="dual-item">
-                    <img src="img/image106.png" alt="FACES Logo"  style="max-width: 300px;">
-                </div>
-                
-                <div class="dual-item">
-                    <img src="img/image120.jpg" alt="Faces Magazine Editorial">
-                </div>
-
-              </div>
-
-            </article>
-
-            <hr class="divider">
-            
-            <article class="project-block">
-
-              <div class="editorial-dual-layout">
-
-                <div class="dual-item">
-                    <img src="img/image119.jpg" alt="photo">
-                </div>
-                
-                <div class="dual-item">
-                    <img src="img/image124.gif" alt="gif">
-                </div>
-
-              </div>
-            </article>
-
-            <hr class="divider">
-
-            <article class="project-block">
-
-                <div class="editorial-dual-layout">
-
-                  <div class="dual-item">
-                    <img src="img/image99.jpg" alt="Dior Detail">
-                  </div>
-
-                  <div class="dual-item">
-                    <img src="img/image123.jpg" alt="Luxury Bag Editorial">
-                  </div>
-
-                </div>
-                
-            </article>
-
-        </section>
-
-        <nav class="bottom-menu">
-          <a href="commercial.html" class="menu-btn">COMMERCIAL</a>
-          <a href="editorial.html" class="menu-btn active">EDITORIAL SHOOTING</a>
-          <a href="lookbook.html" class="menu-btn">LOOKBOOK</a>
-        </nav>
-
+      <div class="header-actions">
+        <a
+          href="https://www.instagram.com/helendyakonova/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="icon-btn"
+          aria-label="Instagram"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </a>
+        <a
+          href="mailto:olenadiakonova1999@gmail.com"
+          class="icon-btn"
+          aria-label="Email Olena Diakonova"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="2"></rect>
+            <path d="M3 6l9 7 9-7"></path>
+          </svg>
+        </a>
       </div>
+    </header>
+
+    <nav class="editorial-subbar" aria-label="Editorial chapters">
+      <a href="#faces" class="chapter-jump">Faces &mdash; Party</a>
+      <a href="#kaltblut" class="chapter-jump">Kaltblut &mdash; Fluidity</a>
+    </nav>
+
+    <main>
+      <!-- Chapter 1: FACES Magazine (Party) -->
+      <section class="editorial-chapter editorial-chapter--light" id="faces">
+        <div class="chapter-intro">
+          <h1 class="chapter-heading">
+            FACES <em>Party</em>
+          </h1>
+          <p class="chapter-summary">
+            Editorial print spread, campaign film, and full-look plates styled for FACES Magazine.
+          </p>
+        </div>
+
+        <div class="editorial-hero-feature">
+          <figure class="editorial-plate editorial-plate--cover">
+            <img
+              src="website/Faces/Party.webp"
+              alt="FACES Magazine printed spread featuring Party editorial"
+              width="1600"
+              height="2000"
+              fetchpriority="high"
+            />
+          </figure>
+
+          <figure class="editorial-plate editorial-plate--film">
+            <video
+              controls
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+              width="1920"
+              height="1080"
+              poster="website/Faces/1%20270-Bearbeitet.webp"
+            >
+              <source src="website/Faces/fashion_editorials__party_%20(2160p)%202.mp4" type="video/mp4" />
+            </video>
+            <figcaption class="plate-caption">FACES &mdash; Party Editorial Film</figcaption>
+          </figure>
+        </div>
+
+        <div class="editorial-spread-grid">
+          <figure class="editorial-plate reveal-on-scroll">
+            <img
+              src="website/Faces/1%20108-Bearbeitet.webp"
+              alt="Faces editorial - black feathered jacket and sheer tights"
+              width="1500"
+              height="2000"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="editorial-plate reveal-on-scroll">
+            <img
+              src="website/Faces/1%201625-Bearbeitet.webp"
+              alt="Faces editorial - tartan gown and tall boots"
+              width="1500"
+              height="2000"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="editorial-plate reveal-on-scroll">
+            <img
+              src="website/Faces/1%20270-Bearbeitet.webp"
+              alt="Faces editorial - sculptural pink top against dark curtain"
+              width="1500"
+              height="2000"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="editorial-plate reveal-on-scroll">
+            <img
+              src="website/Faces/1%20947-Bearbeitet.webp"
+              alt="Faces editorial - sheer feathered blouse and patterned handbag"
+              width="1500"
+              height="2000"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- Chapter 2: KALTBLUT Magazine (Fluidity) -->
+      <section class="editorial-chapter editorial-chapter--dark" id="kaltblut">
+        <div class="chapter-intro">
+          <div class="chapter-masthead">
+            <img
+              src="website/fluidity/Magazine%20.webp"
+              alt="KALTBLUT. Magazine"
+              width="1571"
+              height="306"
+              loading="lazy"
+            />
+          </div>
+          <h2 class="chapter-heading">
+            <em>Fluidity</em>
+          </h2>
+          <p class="chapter-summary">
+            Twelve-plate painterly story exploring dual silhouettes, tailoring, and archival folklore.
+          </p>
+        </div>
+
+        <div class="kaltblut-sequence">
+          <div class="kaltblut-pair">
+            <figure class="editorial-plate reveal-on-scroll">
+              <img src="website/fluidity/1.webp" alt="Fluidity editorial look 01" width="1500" height="2000" loading="lazy" />
+            </figure>
+            <figure class="editorial-plate reveal-on-scroll">
+              <img src="website/fluidity/2.webp" alt="Fluidity editorial look 02" width="1500" height="2000" loading="lazy" />
+            </figure>
+          </div>
+
+          <figure class="editorial-plate editorial-plate--centerpiece reveal-on-scroll">
+            <img src="website/fluidity/3.webp" alt="Fluidity editorial look 03" width="1500" height="2000" loading="lazy" />
+          </figure>
+
+          <div class="kaltblut-triptych">
+            <figure class="editorial-plate reveal-on-scroll">
+              <img src="website/fluidity/4.webp" alt="Fluidity editorial look 04" width="1500" height="2000" loading="lazy" />
+            </figure>
+            <figure class="editorial-plate reveal-on-scroll">
+              <img src="website/fluidity/5.webp" alt="Fluidity editorial look 05" width="1500" height="2000" loading="lazy" />
+            </figure>
+            <figure class="editorial-plate reveal-on-scroll">
+              <img src="website/fluidity/6.webp" alt="Fluidity editorial look 06" width="1500" height="2000" loading="lazy" />
+            </figure>
+          </div>
+
+          <div class="kaltblut-triptych">
+            <figure class="editorial-plate reveal-on-scroll">
+              <img src="website/fluidity/7.webp" alt="Fluidity editorial look 07" width="1500" height="2000" loading="lazy" />
+            </figure>
+            <figure class="editorial-plate reveal-on-scroll">
+              <img src="website/fluidity/8.webp" alt="Fluidity editorial look 08" width="1500" height="2000" loading="lazy" />
+            </figure>
+            <figure class="editorial-plate reveal-on-scroll">
+              <img src="website/fluidity/9.webp" alt="Fluidity editorial look 09" width="1500" height="2000" loading="lazy" />
+            </figure>
+          </div>
+
+          <div class="kaltblut-triptych">
+            <figure class="editorial-plate reveal-on-scroll">
+              <img src="website/fluidity/10.webp" alt="Fluidity editorial look 10" width="1500" height="2000" loading="lazy" />
+            </figure>
+            <figure class="editorial-plate reveal-on-scroll">
+              <img src="website/fluidity/11.webp" alt="Fluidity editorial look 11" width="1500" height="2000" loading="lazy" />
+            </figure>
+            <figure class="editorial-plate reveal-on-scroll">
+              <img src="website/fluidity/12.webp" alt="Fluidity editorial look 12" width="1500" height="2000" loading="lazy" />
+            </figure>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <p>Olena Diakonova &mdash; Editorial Shooting</p>
+      <div class="footer-links">
+        <a href="commercial.html">Commercial Archive &rarr;</a>
+        <a href="mailto:olenadiakonova1999@gmail.com">olenadiakonova1999@gmail.com</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const film = document.querySelector('.editorial-plate--film video');
+        if (film && reducedMotion.matches) {
+          film.removeAttribute('autoplay');
+          film.pause();
+        }
+
+        if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') && !reducedMotion.matches && 'IntersectionObserver' in window) {
+          const plates = document.querySelectorAll('.reveal-on-scroll');
+          const observer = new IntersectionObserver(
+            function (entries) {
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              }
+            },
+            { threshold: 0.12 }
+          );
+          for (const plate of plates) {
+            plate.classList.add('reveal-fallback');
+            observer.observe(plate);
+          }
+        }
+      })();
+    </script>
   </body>
 </html>

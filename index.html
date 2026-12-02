@@ -1,49 +1,145 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Olena Diakonova - Fashion Stylist Germany</title>
+    <title>Olena Diakonova — Fashion Stylist Germany</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="globals.css" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" href="img/portada.png" type="image/png">
+    <link rel="icon" href="img/portada.png" type="image/png" />
   </head>
-  <body>
-    <main class="NAV">
-      
-      <div class="main-card">
-        
-        <header class="header-content">
-          <a href="index.html" class="logo-group">
-            <h1>OLENA DIAKONOVA</h1>
-            <p>FASHION STYLIST GERMANY</p>
-          </a> 
-          
-          <nav class="social-links">
-            <a href="https://www.instagram.com/helendyakonova/" target="_blank">
-              <img src="img/icons8-instagram-logo-384.png" alt="Instagram" />
-            </a>
-            <a href="mailto:olenadiakonova1999@gmail.com" target="_blank">
-              <img src="img/icons8-mail-96.png" alt="Email" />
-            </a>
-          </nav>
-        </header>
+  <body class="home-page">
+    <header class="site-header">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-name">OLENA DIAKONOVA</span>
+        <span class="brand-role">Fashion Stylist &middot; Germany</span>
+      </a>
 
-        <section class="hero-image-container">
-          <img
-            class="hero-img"
-            src="img/IMG_4607.JPG"       
-            alt="Fashion styling portfolio Olena Diakonova"
-          />
-        </section>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link" aria-current="page">Index</a>
+        <a href="commercial.html" class="nav-link">Commercial</a>
+        <a href="editorial.html" class="nav-link">Editorial Shooting</a>
+      </nav>
 
-        <nav class="bottom-menu">
-          <a href="commercial.html" class="menu-btn">COMMERCIAL</a>
-          <a href="editorial.html" class="menu-btn">EDITORIAL SHOOTING</a>
-          <a href="lookbook.html" class="menu-btn">LOOKBOOK</a>
-        </nav>
-
+      <div class="header-actions">
+        <a
+          href="https://www.instagram.com/helendyakonova/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="icon-btn"
+          aria-label="Instagram"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </a>
+        <a
+          href="mailto:olenadiakonova1999@gmail.com"
+          class="icon-btn"
+          aria-label="Email Olena Diakonova"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="2"></rect>
+            <path d="M3 6l9 7 9-7"></path>
+          </svg>
+        </a>
       </div>
+    </header>
+
+    <main>
+      <section class="hero-cover">
+        <div class="hero-editorial-panel">
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              OLENA<br />
+              <em>Diakonova</em>
+            </h1>
+            <p class="hero-subtitle">
+              Commercial, runway-inspired e-commerce, and editorial styling across Germany.
+            </p>
+          </div>
+
+          <div class="hero-footer">
+            <div class="hero-actions">
+              <a href="commercial.html" class="cta-primary">
+                <span>Commercial Archive</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="editorial.html" class="cta-secondary">
+                <span>Editorial Shooting</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+
+            <div class="client-strip" aria-label="Selected clients and publications">
+              <span>Peek &amp; Cloppenburg</span>
+              <span>Zalando</span>
+              <span>StyleBop</span>
+              <span>Faces Magazine</span>
+              <span>Kaltblut</span>
+              <span>Vetements</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-media-panel">
+          <img
+            src="img/hero-vetements.webp"
+            alt="Olena Diakonova styling featuring acid-lime and black Vetements Paris knitwear"
+            width="1500"
+            height="2000"
+            fetchpriority="high"
+          />
+        </figure>
+      </section>
+
+      <section class="home-gateways" aria-label="Portfolio sections">
+        <a href="commercial.html" class="gateway-card">
+          <div class="gateway-media">
+            <img
+              src="website/P&C/000000129778500360_33284.webp"
+              alt="Commercial styling preview for P&amp;C, Zalando and StyleBop"
+              width="1500"
+              height="2000"
+              loading="lazy"
+            />
+          </div>
+          <div class="gateway-meta">
+            <h2>Commercial</h2>
+            <p>P&amp;C &middot; Zalando &middot; StyleBop</p>
+            <span class="gateway-link">Explore 31 Looks &amp; Motion &rarr;</span>
+          </div>
+        </a>
+
+        <a href="editorial.html" class="gateway-card">
+          <div class="gateway-media">
+            <img
+              src="website/fluidity/11.webp"
+              alt="Editorial shooting preview for Faces and Kaltblut Magazine"
+              width="1500"
+              height="2000"
+              loading="lazy"
+            />
+          </div>
+          <div class="gateway-meta">
+            <h2>Editorial Shooting</h2>
+            <p>Faces Magazine &middot; Kaltblut</p>
+            <span class="gateway-link">Explore Stories &amp; Film &rarr;</span>
+          </div>
+        </a>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <p>Olena Diakonova &mdash; Fashion Stylist Germany</p>
+      <div class="footer-links">
+        <a href="mailto:olenadiakonova1999@gmail.com">olenadiakonova1999@gmail.com</a>
+        <a href="https://www.instagram.com/helendyakonova/" target="_blank" rel="noopener noreferrer">@helendyakonova</a>
+      </div>
+    </footer>
   </body>
 </html>

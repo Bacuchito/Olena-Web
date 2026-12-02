@@ -1,733 +1,1321 @@
-/* ====================================================== */
-/* 1. RESET BÁSICO Y CONFIGURACIÓN GENERAL */
-/* ====================================================== */
-body {
-    background-color: #000000; /* Fondo negro de la web */
-    margin: 0;
-    font-family: "Montserrat", Helvetica, sans-serif;
-    min-height: 100vh;
+:root {
+  --bg-dark: #080808;
+  --surface-elevated: #111111;
+  --surface-light: #ffffff;
+  --accent: #d7fb43;
+  --accent-hover: #c5eb2e;
+  --ink-dark: #080808;
+  --ink-dark-muted: rgba(8, 8, 8, 0.68);
+  --ink-light: #ffffff;
+  --ink-light-muted: rgba(255, 255, 255, 0.68);
+  --hairline-dark: rgba(255, 255, 255, 0.14);
+  --hairline-light: rgba(8, 8, 8, 0.14);
+  --header-h: 64px;
+  --subbar-h: 56px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
-
-a { text-decoration: none; }
-
-/* ====================================================== */
-/* 2. ESTILOS ARREGLADOS PARA LA PORTADA (INDEX) */
-/* Clases nuevas: .NAV, .main-card, etc. */
-/* ====================================================== */
-
-/* El contenedor principal centra todo en la pantalla */
-.NAV {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    min-height: 100vh; /* Ocupa al menos toda la altura de la ventana */
-    padding: 20px;     /* Espacio alrededor en móviles */
-    box-sizing: border-box;
-}
-
-/* La tarjeta verde central */
-.main-card {
-    background-color: #d7fb43;
-    width: 100%;
-    max-width: 1500px;  
-    display: flex;
-    flex-direction: column;
-    border: 4px solid #000000;
-}
-
-/* --- Header (Logo e Iconos) --- */
-.header-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 30px 40px;
-}
-
-.logo-group h1 {
-    font-weight: 700;
-    font-size: 24px;
-    color: #000000;
-    margin: 0;
-    line-height: 1.2;
-    letter-spacing: 2px; /* Título elegante con aire */
-    text-transform: uppercase;
-}
-
-.logo-group p {
-    font-weight: 400;
-    font-size: 14px;
-    color: #000000;
-    margin-top: 5px;
-}
-
-.social-links {
-    display: flex;
-    gap: 15px;
-}
-
-.social-links img {
-    width: 28px;
-    height: 28px;
-    transition: transform 0.2s;
-}
-
-.social-links img:hover {
-    transform: scale(1.1);
-}
-
-/* --- Imagen Principal (Home) --- */
-.hero-image-container {
-    width: 100%;
-    border-top: 4px solid #000000;
-    border-bottom: 4px solid #000000;
-    overflow: hidden;
-    background-color: black;
-
-}
-
-.hero-img {
-    width: 100%;
-    height: auto;
-    display: block;
-    max-height: 75vh;
-    object-fit: cover;
-    object-position: 50% 20%;
-}
-
-/* --- Menú Inferior (Botones) --- */
-.bottom-menu {
-    display: flex;
-    width: 100%;
-    background-color: #000000;
-    gap: 4px; /* Grosor de la línea divisoria */
-}
-
-.menu-btn {
-    flex: 1; /* Hace que los 3 botones midan lo mismo */
-    background-color: #d7fb43;
-    color: #000000;
-    text-align: center;
-    padding: 25px 10px;
-    font-weight: 700;
-    font-size: 18px;
-    text-transform: uppercase;
-    transition: background-color 0.3s;
-}
-
-.menu-btn:hover {
-    background-color: #cbeb3d;
-}
-
-/* Estilo para el botón activo (indica en qué página estás) */
-.menu-btn.active {
-    background-color: #000000;
-    color: #d7fb43;
-}
-
-/* --- Versión Móvil General --- */
-@media (max-width: 768px) {
-    .header-content {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-        padding: 20px;
-    }
-    .social-links {
-        align-self: flex-end;
-        margin-top: -40px;
-    }
-    .bottom-menu {
-        flex-direction: column;
-    }
-    .logo-group h1 { font-size: 20px; }
-}
-
 
 /* ====================================================== */
-/* 3. ESTILOS PARA PÁGINAS INTERNAS (COMMERCIAL) */
+/* 1. STICKY FROSTED SITE HEADER                          */
 /* ====================================================== */
 
-/* Contenedor con scroll para las galerías */
-.scrollable-content {
-    background-color: #ffffff; /* Fondo blanco para las fotos */
-    height: 80vh; /* Altura fija para permitir scroll */
-    overflow-y: auto; /* Activa la barra de desplazamiento vertical */
-    border-top: 4px solid #000000;
-    border-bottom: 4px solid #000000;
-    padding: 40px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 60px; /* Espacio entre proyectos */
-}
-
-/* Bloque de cada proyecto */
-.project-block {
-    width: 100%;
-    max-width: 1000px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-/* Logos de las marcas */
-.brand-logo {
-    max-width: 200px;
-    height: auto;
-    margin-bottom: 30px;
-    object-fit: contain;
-}
-
-/* Títulos de texto (cuando no hay logo imagen) */
-.text-logo {
-    font-size: 30px;
-    font-weight: 800;
-    margin-bottom: 20px;
-    text-transform: uppercase;
-}
-
-/* Estilo Masonry (Tipo Pinterest) */
-.gallery-grid {
-    /* En lugar de una cuadrícula, usamos columnas tipo periódico */
-    column-count: 3; /* Divide el espacio en 3 columnas */
-    column-gap: 20px; /* Espacio entre las columnas verticales */
-    width: 100%;
-}
-
-.gallery-grid img {
-    width: 100%;
-    height: auto; /* Mantiene la proporción de la foto */
-    display: block;
-    margin-bottom: 20px; /* Espacio debajo de cada foto para separarlas */
-    /* TRUCO IMPORTANTE: Evita que una foto se parta entre dos columnas */
-    break-inside: avoid; 
-    -webkit-column-break-inside: avoid; /* Para compatibilidad con navegadores */
-}
-
-/* Caso especial para una sola foto grande (se mantiene igual) */
-.single-photo {
-    display: flex; /* Vuelve a usar flex solo para esto */
-    justify-content: center;
-    column-count: auto; /* Anula las columnas */
-}
-.single-photo img {
-    max-width: 100%;
-    margin-bottom: 0;
-}
-
-/* Caso especial para una sola foto grande */
-.single-photo {
-    display: flex;
-    justify-content: center;
-}
-.single-photo img {
-    max-width: 100%;
-}
-
-/* Separador visual */
-.divider {
-    width: 50%;
-    border: none;
-    border-top: 1px solid #ddd;
-}
-
-/* Ajustes Responsive para Commercial */
-@media (max-width: 768px) {
-    .gallery-grid {
-        column-count: 2;
-    }
-}
-
-/* En celulares pequeños, 1 sola columna */
-@media (max-width: 480px) {
-    .gallery-grid {
-        column-count: 1;
-    }
-}
-
-
-/* ====================================================== */
-/* 4. ESTILOS ANTIGUOS (PARA LOOKBOOK / EDITORIAL) */
-/* Se mantienen temporalmente para compatibilidad */
-/* ====================================================== */
-
-.LOOKBOOK, .EDITORIAL-SHOOTING {
-  background-color: #ffffff;
-  width: 100vw;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-bottom: 80px;
-}
-
-.LOOKBOOK { background-color: #d7fb43; }
-
-.LOOKBOOK .frame, .EDITORIAL-SHOOTING .frame-main {
-  width: 100%;
-  padding: 45px 114px;
-}
-
-.LOOKBOOK .div, .EDITORIAL-SHOOTING .div-2 {
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-h);
+  padding: 0 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 24px;
+  background-color: rgba(8, 8, 8, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--hairline-dark);
 }
 
-.LOOKBOOK .group, .EDITORIAL-SHOOTING .group {
-  width: 211px;
-  height: 41px;
+.brand-mark {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
 }
 
-.LOOKBOOK .text-wrapper, .EDITORIAL-SHOOTING .text-wrapper-1,
-.LOOKBOOK .text-wrapper-2, .EDITORIAL-SHOOTING .text-wrapper-2 {
-  font-family: "Montserrat", Helvetica;
-  color: #000000;
+.brand-name {
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  white-space: nowrap;
+}
+
+.brand-role {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--ink-light-muted);
+  white-space: nowrap;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-link {
+  position: relative;
+  padding: 10px 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--ink-light);
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--accent);
+}
+
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 2px;
+  border-block-end: 2px solid var(--accent);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--ink-light-muted);
+  transition: color 0.18s ease, background-color 0.18s ease, transform 0.15s var(--ease-out-expo);
+}
+
+.icon-btn:hover {
+  color: var(--accent);
+  background-color: rgba(215, 251, 67, 0.1);
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+/* ====================================================== */
+/* 2. HOME COVER & GATEWAYS                               */
+/* ====================================================== */
+
+.hero-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  min-height: calc(100dvh - var(--header-h));
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.hero-editorial-panel {
+  background-color: var(--accent);
+  color: var(--ink-dark);
+  padding: 56px 48px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(3.25rem, 6.2vw, 5.75rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--ink-dark);
+}
+
+.hero-title em {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-style: normal;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+  margin: 24px 0 0;
+  max-width: 42ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-dark-muted);
+}
+
+.hero-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cta-primary,
+.cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s var(--ease-out-expo);
+}
+
+.cta-primary {
+  background-color: var(--ink-dark);
+  color: var(--accent);
+  border: 1px solid var(--ink-dark);
+}
+
+.cta-primary:hover {
+  background-color: #202020;
+}
+
+.cta-secondary {
+  background-color: transparent;
+  color: var(--ink-dark);
+  border: 1px solid var(--ink-dark);
+}
+
+.cta-secondary:hover {
+  background-color: rgba(8, 8, 8, 0.08);
+}
+
+.cta-primary:active,
+.cta-secondary:active {
+  transform: scale(0.98);
+}
+
+.client-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(8, 8, 8, 0.2);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dark-muted);
+}
+
+.hero-media-panel {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  background-color: #161616;
+  min-height: 520px;
+}
+
+.hero-media-panel img {
+  width: 100%;
+  height: 100%;
+  max-height: calc(100dvh - var(--header-h));
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+@keyframes hero-reveal {
+  from {
+    opacity: 0.6;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-media-panel img {
+    animation: hero-reveal 0.8s var(--ease-out-expo) both;
+  }
+}
+
+/* Home gateways below fold */
+.home-gateways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background-color: var(--hairline-dark);
+}
+
+.gateway-card {
+  background-color: var(--bg-dark);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  transition: background-color 0.25s ease;
+}
+
+.gateway-card:hover {
+  background-color: var(--surface-elevated);
+}
+
+.gateway-media {
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background-color: #151515;
+}
+
+.gateway-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  transition: transform 0.65s var(--ease-out-expo);
+}
+
+.gateway-card:hover .gateway-media img {
+  transform: scale(1.025);
+}
+
+.gateway-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gateway-meta h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink-light);
+}
+
+.gateway-meta p {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+}
+
+.gateway-link {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ====================================================== */
+/* 3. COMMERCIAL: STICKY SUBBAR & FULL-VIEWPORT STORY     */
+/* ====================================================== */
+
+.commercial-subbar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 40;
+  height: var(--subbar-h);
+  padding: 8px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background-color: rgba(8, 8, 8, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.commercial-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+}
+
+.commercial-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.commercial-tab {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 10px 14px;
+  background: transparent;
+  color: var(--ink-light-muted);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+  transition: color 0.2s ease, transform 0.15s var(--ease-out-expo);
+}
+
+.commercial-tab:hover {
+  color: var(--ink-light);
+}
+
+.commercial-tab:active {
+  transform: scale(0.97);
+}
+
+.tab-count {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+
+.commercial-tab[aria-selected="true"] {
+  color: var(--accent);
+}
+
+.commercial-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 14px 2px;
+  border-block-end: 2px solid var(--accent);
+}
+
+.subbar-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.story-hud-counter {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+  color: var(--ink-light);
+}
+
+.story-hud-hint {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.story-hud-hint.is-hidden {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.scroll-progress-track {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background-color: var(--accent);
+  transition: transform 0.2s ease-out;
+}
+
+.story-hud-mode {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+}
+
+.commercial-panels {
+  width: 100%;
+  background-color: var(--bg-dark);
+}
+
+.commercial-panel {
+  outline: none;
+}
+
+/* ====================================================== */
+/* 3A. IDEA 1 (P&C): AMBIENT DARK + WATERMARK + CURTAIN   */
+/* ====================================================== */
+
+.ambient-deck {
+  width: 100%;
+  background-color: var(--bg-dark);
+}
+
+.ambient-step {
+  position: relative;
+  height: calc(100dvh - var(--header-h) - var(--subbar-h));
+  min-height: 540px;
+  view-timeline: --ambient-step block;
+  z-index: 1;
+}
+
+.ambient-stage {
+  position: sticky;
+  top: calc(var(--header-h) + var(--subbar-h));
+  height: calc(100dvh - var(--header-h) - var(--subbar-h));
+  min-height: 540px;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 32px;
+  will-change: transform, opacity, clip-path;
+}
+
+.ambient-backdrop {
+  position: absolute;
+  inset: -40px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ambient-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(55px) saturate(1.25) brightness(0.42);
+  transform: scale(1.12);
+}
+
+.ambient-watermark-num {
+  position: absolute;
+  left: 40px;
+  bottom: 24px;
+  z-index: 1;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(6rem, 16vw, 14rem);
+  font-weight: 700;
+  line-height: 0.85;
+  color: rgba(215, 251, 67, 0.16);
+  pointer-events: none;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.ambient-watermark-brand {
+  position: absolute;
+  right: 40px;
+  top: 28px;
+  z-index: 1;
+  font-size: clamp(1rem, 2.2vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+  user-select: none;
+}
+
+.ambient-frame {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+}
+
+.ambient-frame img {
+  width: auto;
+  max-width: min(100%, 720px);
+  height: auto;
+  max-height: calc(100dvh - var(--header-h) - var(--subbar-h) - 96px);
+  object-fit: contain;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
+}
+
+.ambient-caption {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes ambient-curtain-enter {
+  from {
+    opacity: 0.45;
+    clip-path: inset(12% 0 0 0);
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+@keyframes ambient-curtain-exit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0.15;
+    transform: scale(0.91);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    .ambient-step:not(:first-child):not(:last-child) .ambient-stage {
+      animation:
+        ambient-curtain-enter auto linear backwards,
+        ambient-curtain-exit auto linear forwards;
+      animation-timeline: --ambient-step;
+      animation-range: entry 0% entry 85%, exit 0% exit 100%;
+    }
+
+    .ambient-step:first-child .ambient-stage {
+      animation: ambient-curtain-exit auto linear forwards;
+      animation-timeline: --ambient-step;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .ambient-step:last-child .ambient-stage {
+      animation: ambient-curtain-enter auto linear backwards;
+      animation-timeline: --ambient-step;
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+
+/* ====================================================== */
+/* 3B. STEPPED CINEMATIC VIEWER (+ AMBIENT IDEA 1+3)      */
+/* ====================================================== */
+
+.cinema-viewer {
+  position: relative;
+  height: calc(100dvh - var(--header-h) - var(--subbar-h));
+  min-height: 540px;
+  background-color: var(--bg-dark);
+  color: var(--ink-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 32px 24px;
+  outline: none;
+  overflow: hidden;
+}
+
+.cinema-viewer--ambient .cinema-meta-top,
+.cinema-viewer--ambient .cinema-stage,
+.cinema-viewer--ambient .cinema-footer {
+  position: relative;
+  z-index: 2;
+}
+
+.cinema-viewer--ambient .ambient-watermark-num {
+  bottom: 58px;
+}
+
+.cinema-viewer--ambient .ambient-watermark-brand {
+  top: 46px;
+}
+
+.cinema-meta-top,
+.cinema-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.cinema-brand,
+.cinema-caption,
+.cinema-counter {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.cinema-counter {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cinema-brand {
+  color: var(--accent);
+}
+
+.cinema-instruction {
+  font-size: 12px;
+  color: var(--ink-light-muted);
+}
+
+.cinema-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cinema-slides {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.cinema-slide {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-height: 100%;
+}
+
+.cinema-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+@keyframes cinema-from-next {
+  from {
+    opacity: 0;
+    transform: translateX(48px) scale(0.95);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes cinema-from-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-48px) scale(0.95);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes ambient-step-next {
+  from {
+    opacity: 0.25;
+    clip-path: inset(10% 0 0 0);
+    transform: translateY(24px) scale(1.04);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ambient-step-prev {
+  from {
+    opacity: 0.25;
+    clip-path: inset(0 0 10% 0);
+    transform: translateY(-24px) scale(1.04);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cinema-slide.is-active.from-next {
+    animation: cinema-from-next 0.55s var(--ease-out-expo) both;
+  }
+  .cinema-slide.is-active.from-prev {
+    animation: cinema-from-prev 0.55s var(--ease-out-expo) both;
+  }
+  .cinema-viewer--ambient .cinema-slide.is-active.from-next {
+    animation: ambient-step-next 0.6s var(--ease-out-expo) both;
+  }
+  .cinema-viewer--ambient .cinema-slide.is-active.from-prev {
+    animation: ambient-step-prev 0.6s var(--ease-out-expo) both;
+  }
+}
+
+.cinema-slide img,
+.cinema-slide .commercial-video {
+  width: auto;
+  max-width: min(100%, 660px);
+  height: auto;
+  max-height: calc(100dvh - var(--header-h) - var(--subbar-h) - 128px);
+  object-fit: contain;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
+}
+
+.cinema-arrow {
+  position: relative;
+  z-index: 4;
+  appearance: none;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 1px solid var(--hairline-dark);
+  background-color: rgba(17, 17, 17, 0.86);
+  color: var(--ink-light);
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.15s var(--ease-out-expo);
+}
+
+.cinema-arrow:hover {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--ink-dark);
+}
+
+.cinema-arrow:active {
+  transform: scale(0.94);
+}
+
+.cinema-steps {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cinema-step-dot {
+  appearance: none;
+  width: 28px;
+  height: 24px;
+  padding: 10px 4px;
+  border: 0;
+  background-color: rgba(255, 255, 255, 0.24);
+  background-clip: content-box;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cinema-step-dot:hover {
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+.cinema-step-dot[aria-current="true"] {
+  background-color: var(--accent);
+  transform: scaleY(1.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-stage,
+  .single-card,
+  .cinema-slide,
+  .minimal-rail-number {
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .cinema-slide:not(.is-active) {
+    opacity: 0 !important;
+  }
+}
+
+/* ====================================================== */
+/* 4. EDITORIAL SHOOTING (FACES & KALTBLUT)               */
+/* ====================================================== */
+
+.editorial-subbar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 40;
+  height: var(--subbar-h);
+  padding: 8px 32px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background-color: rgba(8, 8, 8, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--hairline-dark);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.editorial-subbar::-webkit-scrollbar {
+  display: none;
+}
+
+.chapter-jump {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+  white-space: nowrap;
+  padding: 8px 0;
+  transition: color 0.2s ease;
+}
+
+.chapter-jump:hover {
+  color: var(--accent);
+}
+
+.editorial-chapter {
+  padding: 64px 48px 96px;
+  scroll-margin-top: calc(var(--header-h) + var(--subbar-h));
+}
+
+.editorial-chapter--light {
+  background-color: var(--surface-light);
+  color: var(--ink-dark);
+}
+
+.editorial-chapter--dark {
+  background-color: var(--bg-dark);
+  color: var(--ink-light);
+  border-top: 1px solid var(--hairline-dark);
+}
+
+.chapter-intro {
+  max-width: 1280px;
+  margin: 0 auto 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chapter-heading {
+  margin: 0;
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.chapter-heading em {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-style: normal;
+  font-weight: 500;
+  text-transform: none;
+}
+
+.chapter-summary {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.72;
+}
+
+.chapter-masthead {
+  max-width: 340px;
+}
+
+.chapter-masthead img {
+  width: 100%;
+  height: auto;
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
+.editorial-hero-feature {
+  max-width: 1280px;
+  margin: 0 auto 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+  gap: 28px;
+  align-items: end;
+}
+
+.editorial-plate {
+  margin: 0;
+  overflow: hidden;
+  background-color: rgba(128, 128, 128, 0.08);
+}
+
+.editorial-plate img,
+.editorial-plate video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-plate img {
+    transition: transform 0.7s var(--ease-out-expo);
+  }
+  .editorial-plate:hover img {
+    transform: scale(1.02);
+  }
+}
+
+.plate-caption {
+  padding-top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.editorial-spread-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.kaltblut-sequence {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.kaltblut-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.editorial-plate--centerpiece {
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.kaltblut-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Scroll reveal for editorial plates */
+@keyframes plate-reveal {
+  entry 0% {
+    opacity: 0.25;
+    transform: translateY(28px) scale(0.96);
+  }
+  entry 70% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal-on-scroll {
+      animation: plate-reveal auto linear both;
+      animation-timeline: view(block);
+    }
+  }
+}
+
+.reveal-on-scroll.reveal-fallback {
+  opacity: 0.2;
+  transform: translateY(24px);
+  transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+}
+
+.reveal-on-scroll.reveal-fallback.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ====================================================== */
+/* 5. FOOTER                                              */
+/* ====================================================== */
+
+.site-footer {
+  padding: 28px 32px;
+  background-color: var(--bg-dark);
+  border-top: 1px solid var(--hairline-dark);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: var(--ink-light-muted);
+}
+
+.site-footer p {
   margin: 0;
 }
 
-.LOOKBOOK .text-wrapper, .EDITORIAL-SHOOTING .text-wrapper-1 {
-  font-weight: 600;
-  font-size: 17px;
-}
-
-.LOOKBOOK .text-wrapper-2, .EDITORIAL-SHOOTING .text-wrapper-2 {
-  font-weight: 400;
-  font-size: 12.2px;
-}
-
-.LOOKBOOK .group-2, .EDITORIAL-SHOOTING .group-2 {
+.footer-links {
   display: flex;
-  gap: 7px;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
-.LOOKBOOK .instagram, .EDITORIAL-SHOOTING .instagram,
-.LOOKBOOK .mail, .EDITORIAL-SHOOTING .mail {
-  width: 24px;
-  height: 24px;
-  transition: transform 0.2s;
-}
-
-.LOOKBOOK .group-2 a:hover .instagram,
-.EDITORIAL-SHOOTING .group-2 a:hover .instagram,
-.LOOKBOOK .group-2 a:hover .mail,
-.EDITORIAL-SHOOTING .group-2 a:hover .mail {
-  transform: scale(1.1);
-}
-
-.LOOKBOOK .div-wrapper {
-  width: 100%;
-  max-width: 1440px;
-  padding: 0 114px;
-  margin-top: 10px;
-}
-
-.LOOKBOOK .text-wrapper-3, .LOOKBOOK .text-wrapper-5 {
-  font-family: "Montserrat", Helvetica;
-  font-weight: 600;
-  color: #000000;
-  font-size: 70px;
-  letter-spacing: 0;
-}
-
-.LOOKBOOK .frame-2, .LOOKBOOK .frame-5, .LOOKBOOK .frame-6 {
-  display: grid;
-  gap: 15px;
-  width: 80%;
-  margin: 20px auto 40px auto;
-}
-
-.LOOKBOOK .IMG, .LOOKBOOK .element, .LOOKBOOK .img,
-.LOOKBOOK .IMG-2, .LOOKBOOK .IMG-3, .LOOKBOOK .IMG-4,
-.LOOKBOOK .IMG-5, .LOOKBOOK .IMG-6, .LOOKBOOK .IMG-7,
-.LOOKBOOK .IMG-8, .LOOKBOOK .IMG-9 {
-  width: 100%;
-  height: auto;
-  object-fit: cover;
+.footer-links a:hover {
+  color: var(--accent);
 }
 
 /* ====================================================== */
-/* 5. ESTILO EDITORIAL "SCATTERED" (TIPO REVISTA) */
+/* 6. RESPONSIVE BREAKPOINTS                              */
 /* ====================================================== */
 
-.editorial-layout {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr); 
-    grid-auto-rows: minmax(50px, auto);
-    gap: 20px;
-    width: 100%;
-    max-width: 1600px;    
-    margin: 40px auto;
-    position: relative;
+@media (max-width: 960px) {
+  .hero-cover {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero-editorial-panel {
+    padding: 40px 24px 32px;
+    gap: 32px;
+  }
+
+  .hero-media-panel {
+    min-height: 0;
+    aspect-ratio: 3 / 4;
+  }
+
+  .hero-media-panel img {
+    max-height: none;
+  }
+
+  .home-gateways,
+  .editorial-hero-feature,
+  .editorial-spread-grid,
+  .kaltblut-pair,
+  .kaltblut-triptych {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-chapter {
+    padding: 40px 20px 64px;
+  }
 }
 
-.editorial-layout img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: cover;
-    /* Sombra suave para darle profundidad como si fueran fotos pegadas */
-    box-shadow: 5px 5px 15px rgba(0,0,0,0.05); 
-}
+@media (max-width: 720px) {
+  :root {
+    --header-h: 92px;
+    --subbar-h: 48px;
+  }
 
-/* --- CLASES DE POSICIÓN PARA LAS FOTOS --- */
-/* Estas clases controlan dónde va cada foto en la cuadrícula */
+  .site-header {
+    height: var(--header-h);
+    padding: 0 16px;
+    flex-wrap: wrap;
+    align-content: stretch;
+    gap: 0;
+  }
 
-/* Foto 1: Izquierda Abajo (La chica sentada en el suelo) */
-.pos-1 {
-    grid-column: 1 / span 4; /* Ocupa desde la columna 1, ancho 5 */
-    grid-row: 3 / span 5;    /* Empieza en fila 2, alto 6 */
-    margin-left: -120px; /* La movemos un poco a la izquierda */
-    z-index: 2; /* Nivel de capa */
-    transform: rotate(0deg); /* Un toquecito de rotación artístico */
-}
-
-/* Foto 2: Arriba Izquierda (Detalle torso blanco) */
-.pos-2 {
-    grid-column: 4 / span 3;
-    grid-row: 1 / span 4;
-    margin-left: -110px; /* La movemos un poco a la izquierda */
-    z-index: 1; /* Por encima de la foto 1 si se solapan */
-    margin-top: -30px; /* La subimos un poco */
-}
-
-/* Foto 3: Centro Grande (Chica de pie frontal) */
-.pos-3 {
-    grid-column: 6 / span 3;
-    grid-row: 6 / span 8;
-    z-index: 1;
-    height: 100% !important; /* El !important obliga al navegador a obedecer */
-    width: 100%;
-    margin-top: -330px;
-    object-fit: cover; /* Recorta la foto para que no se vea aplastada */
-}
-
-/* Foto 4: Arriba Derecha (Chica vestido negro de pie) */
-.pos-4 {
-    grid-column: 10 / span 4;
-    grid-row: 1 / span 5;
-    margin-left: -50px;
-    z-index: 0;
-    transform: translateY(-20px); /* La subimos un poco */
-}
-
-/* Foto 5: Abajo Derecha (Chica agachada) */
-.pos-5 {
-    grid-column: 10 / span 3;
-    grid-row: 5 / span 4;
-    z-index: 2;
-    margin-top: -70px; /* La bajamos */
-    margin-left: 130px;
-}
-
-.pos-6 {
-    grid-column: 1 / span 9;
-    grid-row: 5 / span 5;
-    margin-left: -300px;
-    margin-top: -190px;
-    z-index: 1;
-    object-fit: cover;
-}
-
-.pos-7 {
-    grid-column: 3 / span 4;
-    grid-row: 5 / span 5;
-    margin-left: 80px;
-    z-index: 1;
-    object-fit: cover;
-}
-
-.pos-8 {
-    grid-column: 7 / span 10;
-    grid-row: 5 / span 5;
-    z-index: 1;
-    margin-left: 270px;
-    margin-top: -100px;
-    object-fit: cover;
-}
-
-.pos-9 {
-    grid-column: 1 / span 8;
-    grid-row: 5 / span 5;
-    margin-left: -300px;
-    margin-top: -190px;
-    z-index: 1;
-    object-fit: cover;
-}   
-
-.pos-10 {
-    grid-column: 3 / span 5;
-    grid-row: 5 / span 5;
-    margin-left: 80px;
-    z-index: 1;
-    object-fit: cover;
-}   
-
-.pos-11 {
-    grid-column: 7 / span 10;
-    grid-row: 5 / span 5;
-    z-index: 1;
-    margin-left: 240px;
-    margin-top: -100px;
-    object-fit: cover;
-}
-
-
-/* --- Título "01" Flotando a la derecha --- */
-.chapter-title {
-    grid-column: 11 / 15;
-    grid-row: 1;
-    font-size: 30px;
-    font-weight: 800;
-    text-align: right;
-    z-index: 10;
-    transform: translateY(-60px);
-}
-
-/* --- Texto del Diseñador (Abajo a la izquierda) --- */
-.designer-info {
-    grid-column: 1 / span 6;
-    grid-row: 9;
-    font-size: 14px;
-    margin-top: 40px;
-    text-align: left;
-}
-
-.designer-info-2 {
-    grid-column: 10 / span 6;
-    grid-row: 9;
-    font-size: 14px;
-    margin-top: 40px;
-    text-align: left;
-}
-
-/* --- RESPONSIVE: En móvil volvemos a una columna simple --- */
-@media (max-width: 768px) {
-    .editorial-layout {
-        display: flex;
-        flex-direction: column;
-        gap: 40px;
-        margin-top: 20px;
-    }
-    
-    .editorial-layout img {
-        transform: none !important; /* Quitamos rotaciones en móvil */
-        margin: 0 !important;
-        box-shadow: none;
-    }
-    
-    .chapter-title {
-        text-align: center;
-        margin-bottom: 20px;
-    }
-}
-
-/* --- ESTILO DUAL (Para Editorial centrado) --- */
-
-.editorial-dual-layout {
-    display: flex;
-    justify-content: center; /* Centra los dos bloques en la pantalla */
-    align-items: center;     /* Alinea verticalmente al centro (clave para que se vea bien) */
-    gap: 60px;               /* Espacio elegante entre la revista y la modelo */
-    width: 100%;
-    max-width: 1200px;       /* Ancho controlado para que no se separen demasiado */
-    margin: 40px auto;
-}
-
-.dual-item {
-    flex: 1; /* Cada foto ocupa el mismo espacio disponible */
-    display: flex;
-    flex-direction: column;
+  .brand-mark {
+    height: 48px;
     align-items: center;
-}
+  }
 
-.dual-item img {
+  .brand-role {
+    display: none;
+  }
+
+  .brand-name {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+
+  .header-actions {
+    margin-left: auto;
+    height: 48px;
+    gap: 0;
+  }
+
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .site-nav {
+    order: 3;
     width: 100%;
-    height: auto;       /* IMPORTANTE: Mantiene la proporción original, no la deforma */
-    display: block;
-    max-height: 800px;  /* Evita que se vuelvan gigantescas en pantallas muy grandes */
-    object-fit: contain; /* Asegura que se vea la revista completa sin cortes */
-}
+    height: 42px;
+    border-top: 1px solid var(--hairline-dark);
+    justify-content: space-between;
+    gap: 12px;
+  }
 
-/* Texto pequeño debajo de la foto (opcional) */
-.editorial-caption {
-    margin-top: 15px;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
+  .nav-link {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 8px 0;
+  }
 
-/* --- MÓVIL --- */
-@media (max-width: 768px) {
-    .editorial-dual-layout {
-        flex-direction: column; /* Una debajo de otra en celular */
-        gap: 40px;
-    }
-}
+  .commercial-subbar,
+  .editorial-subbar {
+    padding: 8px 16px;
+    gap: 10px;
+  }
 
-/* ====================================================== */
-/* 6. ESTILO COMMERCIAL: FOTOS ÚNICAS APILADAS (STACK) */
-/* ====================================================== */
+  .editorial-subbar {
+    gap: 18px;
+  }
 
-.single-stack-container {
-    display: flex;
-    flex-direction: column; /* Indica que se apilen verticalmente una bajo otra */
-    align-items: center;    /* Centra las fotos horizontalmente */
+  .chapter-jump {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .commercial-tabs {
+    gap: 4px;
+  }
+
+  .commercial-tab {
+    padding: 8px 6px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    gap: 4px;
+  }
+
+  .commercial-tab[aria-selected="true"]::after {
+    inset: auto 6px 2px;
+  }
+
+  .story-hud-mode {
+    display: none;
+  }
+
+  .ambient-stage {
+    padding: 16px;
+  }
+
+  .ambient-watermark-num {
+    left: 16px;
+    bottom: 16px;
+    font-size: 5rem;
+  }
+
+  .cinema-viewer--ambient .ambient-watermark-num {
+    bottom: 64px;
+  }
+
+  .ambient-watermark-brand {
+    display: none;
+  }
+
+  .ambient-frame img {
+    max-height: calc(100dvh - var(--header-h) - var(--subbar-h) - 72px);
+  }
+
+  .cinema-viewer {
+    padding: 12px 12px 16px;
+  }
+
+  .cinema-stage {
+    gap: 6px;
+  }
+
+  .cinema-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+
+  .cinema-step-dot {
+    width: 18px;
+  }
+
+  .cinema-footer {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  .cinema-steps {
+    order: 3;
     width: 100%;
-    max-width: 1100px;      /* Ancho máximo controlado para que se vea elegante */
-    margin: 20px auto;      /* Centrado en la página */
-    gap: 80px;              /* ESPACIO ENTRE FOTO Y FOTO (Ajústalo a tu gusto) */
+    justify-content: center;
+  }
+
+  .cinema-slide img,
+  .cinema-slide .commercial-video {
+    max-width: 100%;
+    max-height: calc(100dvh - var(--header-h) - var(--subbar-h) - 148px);
+  }
+
+  .gateway-card {
+    padding: 24px 16px;
+  }
+
+  .site-footer {
+    padding: 24px 16px;
+  }
 }
 
-.single-stack-img {
-    width: 100%;            /* La foto intenta ocupar todo el ancho del contenedor */
-    height: auto;           /* Mantiene sus proporciones originales (no se deforma) */
-    display: block;
-    max-height: 95vh;       /* Opcional: Evita que una foto sea más alta que la pantalla */
-    object-fit: contain;    /* Asegura que la foto se vea completa */
-}
-
-/* --- MÓVIL --- */
-@media (max-width: 768px) {
-    .single-stack-container {
-        gap: 40px; /* Menos espacio entre fotos en el celular */
-    }
-}
-
-/* ====================================================== */
-/* 7. ESTILO VETEMENTS (Tarjeta Verde Neón) */
-/* ====================================================== */
-
-.vetements-card {
-    background-color: #d7fb43; /* El verde neón de tu marca */
-    width: 100%;
-    max-width: 700px; /* Un ancho contenido para que parezca un póster */
-    margin: 40px auto; /* Centrado */
-    padding: 40px;     /* Espacio interno alrededor de la foto */
-    text-align: center;
-    box-sizing: border-box; /* Asegura que el padding no deforme el ancho */
-}
-
-.vetements-title {
-    font-family: 'Arial Black', sans-serif; /* Fuente gruesa e impactante */
-    font-size: 50px;
-    font-weight: 900;
-    text-transform: uppercase;
-    margin-bottom: 20px; /* Espacio entre título y foto */
-    letter-spacing: -2px; /* Las letras un poco juntas estilo moda */
-    line-height: 1;
-}
-
-.vetements-card img {
-    width: 100%;
-    height: auto;
-    display: block;
-    /* Opcional: Si quieres que la foto tenga un borde negro fino como contraste */
-    /* border: 1px solid black; */
-}
-
-/* --- Ajuste para Móvil --- */
-@media (max-width: 768px) {
-    .vetements-card {
-        padding: 20px; /* Menos borde verde en celular */
-        width: 90%;    /* Que no toque los bordes de la pantalla */
-    }
-    .vetements-title {
-        font-size: 35px; /* Texto más pequeño en celular */
-    }
-}
-
-.zalando-group {
-    display: flex;
-    flex-direction: column; /* Las pone en columna vertical */
-    align-items: center;    /* Las centra perfectamente */
-    width: 100%;
-    gap: 80px;              /* Recuperamos el espacio elegante entre fotos */
-}
-
-/* ====================================================== */
-/* ARREGLOS MÓVIL (FINAL Y DEFINITIVO) */
-/* ====================================================== */
-
-@media (max-width: 768px) {
-    
-    /* 1. ESPACIO GENERAL */
-    .scrollable-content {
-        padding-top: 140px !important;
-        padding-bottom: 100px;
-        width: 100%;
-        overflow-x: hidden;
-    }
-
-    /* 2. ARREGLO IMÁGENES (TUS CAPTURES) */
-    .project-block img, 
-    .single-stack-img {
-        width: 100% !important;
-        max-width: 100% !important;
-        height: auto !important;
-        margin-bottom: 30px; /* Separación automática entre fotos */
-        box-shadow: none !important;
-    }
-
-    /* 3. VETEMENTS CARD */
-    .vetements-card {
-        width: 100% !important;
-        padding: 20px !important;
-        margin: 0 0 40px 0 !important;
-        box-sizing: border-box;
-    }
-    
-    .vetements-title {
-        font-size: 35px !important;
-        margin-top: 0 !important;
-    }
-
-    /* 4. HOME COVER */
-    .home-cover {
-        height: 60vh !important;
-        object-position: 50% 20%;
-        width: 100% !important;
-    }
-
-    /* --- 5. ARREGLO ZALANDO (LA SOLUCIÓN) --- */
-    
-    /* La caja contenedora: asegura que ocupe el ancho y se separe de Vetements */
-    .zalando-group {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        margin-top: -40px !important; /* EMPUJA ZALANDO HACIA ABAJO (Aléjalo de Vetements) */
-    }
-
-    /* El logo de Zalando */
-    .brand-logo {
-        max-width: 150px !important; /* Ajusta tamaño logo si es necesario */
-        margin-bottom: 20px !important;
-    }
-
-    /* La foto conflictiva (Imagen 10): Reseteamos su margen negativo SOLO en móvil */
-    .zalando-group img[style*="margin-top"] {
-        margin-top: 0px !important; /* Anula el -100px de PC */
-    }
-
-    .project-block[style*="margin-top"] {
-        margin-top: 50px !important; /* Espacio positivo normal entre capítulos */
-    }
-    
-    /* Aseguramos que el título "02" no flote raro */
-    .chapter-title, h2.text-logo {
-        position: static !important;
-        margin-top: 0 !important;
-        margin-bottom: 20px !important;
-    }
-
-    .brand-logo {
-        max-width: 150px !important;
-        margin-bottom: -50px !important;
-        
-        /* Puedes añadir esto si quieres despegarlo del borde de su propia caja */
-        margin-top: 60px !important; 
-    }
+@media (max-width: 460px) {
+  .tab-count {
+    display: none;
+  }
 }
