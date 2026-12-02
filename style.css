@@ -734,12 +734,19 @@
   justify-content: center;
   align-items: center;
   max-height: 100%;
+  z-index: 1;
 }
 
 .cinema-slide.is-active {
   opacity: 1;
   pointer-events: auto;
   transform: scale(1);
+  z-index: 2;
+}
+
+.cinema-slide.is-leaving-next,
+.cinema-slide.is-leaving-prev {
+  z-index: 3;
 }
 
 @keyframes cinema-from-next {
@@ -768,29 +775,55 @@
   }
 }
 
-@keyframes ambient-step-next {
+@keyframes depth-emerge-next {
   from {
-    opacity: 0.25;
-    clip-path: inset(10% 0 0 0);
-    transform: translateY(24px) scale(1.04);
+    opacity: 0;
+    transform: scale(0.82) translateY(18px);
+    filter: blur(10px);
   }
   to {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
-    transform: translateY(0) scale(1);
+    transform: scale(1) translateY(0);
+    filter: blur(0);
   }
 }
 
-@keyframes ambient-step-prev {
+@keyframes depth-leave-next {
   from {
-    opacity: 0.25;
-    clip-path: inset(0 0 10% 0);
-    transform: translateY(-24px) scale(1.04);
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.07) translateY(-14px);
+    filter: blur(6px);
+  }
+}
+
+@keyframes depth-emerge-prev {
+  from {
+    opacity: 0;
+    transform: scale(1.06) translateY(-12px);
+    filter: blur(6px);
   }
   to {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
-    transform: translateY(0) scale(1);
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes depth-leave-prev {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.84) translateY(16px);
+    filter: blur(8px);
   }
 }
 
@@ -802,11 +835,84 @@
     animation: cinema-from-prev 0.55s var(--ease-out-expo) both;
   }
   .cinema-viewer--ambient .cinema-slide.is-active.from-next {
-    animation: ambient-step-next 0.6s var(--ease-out-expo) both;
+    animation: depth-emerge-next 0.65s var(--ease-out-expo) both;
+  }
+  .cinema-viewer--ambient .cinema-slide.is-leaving-next {
+    animation: depth-leave-next 0.5s var(--ease-out-expo) both;
   }
   .cinema-viewer--ambient .cinema-slide.is-active.from-prev {
-    animation: ambient-step-prev 0.6s var(--ease-out-expo) both;
+    animation: depth-emerge-prev 0.6s var(--ease-out-expo) both;
   }
+  .cinema-viewer--ambient .cinema-slide.is-leaving-prev {
+    animation: depth-leave-prev 0.5s var(--ease-out-expo) both;
+  }
+}
+
+/* Album Peek Slider (ZALANDO combined Idea 1 + Idea 3) */
+.cinema-viewer--album .cinema-slide {
+  transform: translateX(0) scale(0.72);
+  opacity: 0;
+  z-index: 0;
+  filter: brightness(0.55);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cinema-viewer--album .cinema-slide {
+    transition:
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.5s ease,
+      filter 0.5s ease;
+  }
+}
+
+.cinema-viewer--album .cinema-slide.is-active {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+  z-index: 4;
+  filter: brightness(1);
+  pointer-events: auto;
+}
+
+.cinema-viewer--album .cinema-slide.is-next {
+  transform: translateX(62%) scale(0.82);
+  opacity: 0.45;
+  z-index: 2;
+  filter: brightness(0.65);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.cinema-viewer--album .cinema-slide.is-prev {
+  transform: translateX(-62%) scale(0.82);
+  opacity: 0.45;
+  z-index: 2;
+  filter: brightness(0.65);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.cinema-viewer--album .cinema-slide.is-next:hover,
+.cinema-viewer--album .cinema-slide.is-prev:hover {
+  opacity: 0.72;
+  filter: brightness(0.85);
+}
+
+.cinema-viewer--album .cinema-slide.is-next video,
+.cinema-viewer--album .cinema-slide.is-prev video {
+  pointer-events: none;
+}
+
+.cinema-viewer--album .cinema-slide.is-far-next {
+  transform: translateX(115%) scale(0.72);
+  opacity: 0;
+  z-index: 1;
+}
+
+.cinema-viewer--album .cinema-slide.is-far-prev {
+  transform: translateX(-115%) scale(0.72);
+  opacity: 0;
+  z-index: 1;
 }
 
 .cinema-slide img,
@@ -820,32 +926,35 @@
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
 }
 
-.cinema-arrow {
-  position: relative;
-  z-index: 4;
-  appearance: none;
-  width: 48px;
-  height: 48px;
+.cinema-nav-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
   flex-shrink: 0;
-  border: 1px solid var(--hairline-dark);
-  background-color: rgba(17, 17, 17, 0.86);
-  color: var(--ink-light);
-  font-size: 20px;
+}
+
+.cinema-arrow {
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-light-muted);
   display: grid;
   place-items: center;
   cursor: pointer;
   touch-action: manipulation;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.15s var(--ease-out-expo);
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s var(--ease-out-expo);
 }
 
 .cinema-arrow:hover {
-  border-color: var(--accent);
-  background-color: var(--accent);
-  color: var(--ink-dark);
+  color: var(--accent);
+  background-color: rgba(215, 251, 67, 0.1);
 }
 
 .cinema-arrow:active {
-  transform: scale(0.94);
+  transform: scale(0.92);
 }
 
 .cinema-steps {
@@ -1289,8 +1398,7 @@
     padding: 12px 14px 16px;
   }
 
-  .cinema-instruction,
-  .cinema-counter {
+  .cinema-instruction {
     display: none;
   }
 
@@ -1300,28 +1408,8 @@
   }
 
   .cinema-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 38px;
-    height: 38px;
-    font-size: 16px;
-    border-radius: 999px;
-    background-color: rgba(8, 8, 8, 0.72);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-
-  .cinema-arrow--prev {
-    left: 6px;
-  }
-
-  .cinema-arrow--next {
-    right: 6px;
-  }
-
-  .cinema-arrow:active {
-    transform: translateY(-50%) scale(0.94);
+    width: 36px;
+    height: 36px;
   }
 
   .cinema-step-dot {
@@ -1343,6 +1431,21 @@
   .cinema-slide .commercial-video {
     max-width: 100%;
     max-height: calc(100dvh - var(--header-h) - var(--subbar-h) - 120px);
+  }
+
+  .cinema-viewer--album .cinema-slide img,
+  .cinema-viewer--album .cinema-slide .commercial-video {
+    max-width: 78vw;
+  }
+
+  .cinema-viewer--album .cinema-slide.is-next {
+    transform: translateX(70%) scale(0.82);
+    opacity: 0.36;
+  }
+
+  .cinema-viewer--album .cinema-slide.is-prev {
+    transform: translateX(-70%) scale(0.82);
+    opacity: 0.36;
   }
 
   /* Compact mobile Home Cover: photo + headline both visible above the fold */

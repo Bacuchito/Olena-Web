@@ -306,7 +306,7 @@
       </div>
 
       <!-- ===================================================================== -->
-      <!-- COMBINED IDEA 1 + 3 (ZALANDO): AMBIENT BACKDROP + STEPPED CINEMA      -->
+      <!-- COMBINED IDEA 1 + 3 (ZALANDO): AMBIENT BACKDROP + ALBUM PEEK SLIDER   -->
       <!-- ===================================================================== -->
       <div
         class="commercial-panel"
@@ -315,11 +315,11 @@
         aria-labelledby="tab-zalando"
         hidden="until-found"
         data-brand="zalando"
-        data-mode-label="Idea 1+3 · Ambient Stepped"
+        data-mode-label="Idea 1+3 · Album Slide"
       >
         <section
-          class="cinema-viewer cinema-viewer--ambient"
-          aria-label="Zalando ambient stepped lookbook"
+          class="cinema-viewer cinema-viewer--ambient cinema-viewer--album"
+          aria-label="Zalando album slider"
           tabindex="0"
           data-cinema-brand="zalando"
         >
@@ -339,10 +339,6 @@
           </div>
 
           <div class="cinema-stage">
-            <button type="button" class="cinema-arrow cinema-arrow--prev" aria-label="Previous look">
-              &#8592;
-            </button>
-
             <div class="cinema-slides">
               <figure
                 class="cinema-slide is-active"
@@ -460,16 +456,24 @@
                 <img src="website/Zalando/HU722E0FH-C1124033%202.webp" alt="Zalando styling - camel knit vest and grey tailored trousers" width="1385" height="2000" />
               </figure>
             </div>
-
-            <button type="button" class="cinema-arrow cinema-arrow--next" aria-label="Next look">
-              &#8594;
-            </button>
           </div>
 
           <div class="cinema-footer">
             <span class="cinema-caption">Look 01 &mdash; Ribbed Dress</span>
             <nav class="cinema-steps" aria-label="Choose Zalando look"></nav>
-            <span class="cinema-counter">01 / 13</span>
+            <div class="cinema-nav-cluster">
+              <button type="button" class="cinema-arrow cinema-arrow--prev" aria-label="Previous look">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6"></path>
+                </svg>
+              </button>
+              <span class="cinema-counter">01 / 13</span>
+              <button type="button" class="cinema-arrow cinema-arrow--next" aria-label="Next look">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6"></path>
+                </svg>
+              </button>
+            </div>
           </div>
         </section>
       </div>
@@ -493,10 +497,6 @@
           </div>
 
           <div class="cinema-stage">
-            <button type="button" class="cinema-arrow cinema-arrow--prev" aria-label="Previous look">
-              &#8592;
-            </button>
-
             <div class="cinema-slides">
               <figure class="cinema-slide is-active" data-title="Look 01 &mdash; Leather &amp; Zebra">
                 <img src="website/Stylebop/000000101030600010_24848%202.webp" alt="StyleBop styling - off-shoulder leather jacket and animal print skirt" width="1500" height="2000" />
@@ -529,16 +529,24 @@
                 <img src="website/Stylebop/000000123328700010_96248%202.webp" alt="StyleBop styling - pink ribbed sweater seated" width="1500" height="2000" />
               </figure>
             </div>
-
-            <button type="button" class="cinema-arrow cinema-arrow--next" aria-label="Next look">
-              &#8594;
-            </button>
           </div>
 
           <div class="cinema-footer">
             <span class="cinema-caption">Look 01 &mdash; Leather &amp; Zebra</span>
             <nav class="cinema-steps" aria-label="Choose StyleBop look"></nav>
-            <span class="cinema-counter">01 / 10</span>
+            <div class="cinema-nav-cluster">
+              <button type="button" class="cinema-arrow cinema-arrow--prev" aria-label="Previous look">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6"></path>
+                </svg>
+              </button>
+              <span class="cinema-counter">01 / 10</span>
+              <button type="button" class="cinema-arrow cinema-arrow--next" aria-label="Next look">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6"></path>
+                </svg>
+              </button>
+            </div>
           </div>
         </section>
       </div>
@@ -658,9 +666,43 @@
           const ambientImg = viewer.querySelector('.cinema-ambient-img');
           const watermarkNum = viewer.querySelector('.cinema-watermark-num');
 
+          const isAlbum = viewer.classList.contains('cinema-viewer--album');
           let idx = 0;
           let wheelCooldown = 0;
           let touchStartX = null;
+
+          function syncAlbumPositions() {
+            if (!isAlbum) return;
+            const total = slides.length;
+            const prevIdx = (idx - 1 + total) % total;
+            const nextIdx = (idx + 1) % total;
+            const farPrevIdx = (idx - 2 + total) % total;
+            const farNextIdx = (idx + 2) % total;
+
+            slides.forEach(function (slide, i) {
+              slide.classList.remove('is-active', 'is-prev', 'is-next', 'is-far-prev', 'is-far-next');
+              if (i === idx) slide.classList.add('is-active');
+              else if (i === nextIdx) slide.classList.add('is-next');
+              else if (i === prevIdx) slide.classList.add('is-prev');
+              else if (i === farNextIdx) slide.classList.add('is-far-next');
+              else if (i === farPrevIdx) slide.classList.add('is-far-prev');
+            });
+          }
+
+          syncAlbumPositions();
+
+          if (isAlbum) {
+            slides.forEach(function (slide, i) {
+              slide.addEventListener('click', function () {
+                if (i === idx) return;
+                const total = slides.length;
+                const nextIdx = (idx + 1) % total;
+                const prevIdx = (idx - 1 + total) % total;
+                if (i === nextIdx) goSlide(idx + 1, 1);
+                else if (i === prevIdx) goSlide(idx - 1, -1);
+              });
+            });
+          }
 
           const dots = slides.map(function (_, i) {
             const btn = document.createElement('button');
@@ -708,15 +750,32 @@
             const outgoing = slides[idx];
             const incoming = slides[wrapped];
 
-            outgoing.classList.remove('is-active', 'from-next', 'from-prev');
-            incoming.classList.remove('from-next', 'from-prev');
-            if (!reducedMotionQuery.matches) {
-              incoming.classList.add(dir >= 0 ? 'from-next' : 'from-prev');
-              void incoming.offsetWidth;
-            }
-            incoming.classList.add('is-active');
+            if (isAlbum) {
+              idx = wrapped;
+              syncAlbumPositions();
+            } else {
+              for (const s of slides) {
+                s.classList.remove('is-leaving-next', 'is-leaving-prev', 'from-next', 'from-prev');
+              }
 
-            idx = wrapped;
+              outgoing.classList.remove('is-active');
+              incoming.classList.add('is-active');
+
+              if (!reducedMotionQuery.matches) {
+                outgoing.classList.add(dir >= 0 ? 'is-leaving-next' : 'is-leaving-prev');
+                incoming.classList.add(dir >= 0 ? 'from-next' : 'from-prev');
+                void incoming.offsetWidth;
+                outgoing.addEventListener(
+                  'animationend',
+                  function () {
+                    outgoing.classList.remove('is-leaving-next', 'is-leaving-prev');
+                  },
+                  { once: true }
+                );
+              }
+
+              idx = wrapped;
+            }
 
             dots.forEach(function (dot, i) {
               if (i === idx) dot.setAttribute('aria-current', 'true');
